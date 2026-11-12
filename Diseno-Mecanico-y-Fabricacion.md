@@ -7,13 +7,21 @@
 ## 📑 Índice de esta hoja
 
 - [3. Componentes mecánicos y ensamblajes](#apartado-3-componentes-mecanicos-y-ensamblajes)
+
   - [3.1. Ejes, rodamientos, fijaciones y transmisiones](#subapartado-3-1-ejes-rodamientos-fijaciones-y-transmisiones)
+
   - [3.2. Ensamblajes, joints e interferencias](#subapartado-3-2-ensamblajes-joints-e-interferencias)
+
 - [4. Tolerancias y fabricación aditiva](#apartado-4-tolerancias-y-fabricacion-aditiva)
+
   - [4.1. Proceso de impresión y preparación de piezas](#subapartado-4-1-proceso-de-impresion-y-preparacion-de-piezas)
+
   - [4.2. Tolerancias, ajustes y probetas](#subapartado-4-2-tolerancias-ajustes-y-probetas)
+
 - [5. Criterios de diseño e integración de actuadores](#apartado-5-criterios-de-diseno-e-integracion-de-actuadores)
+
   - [5.1. Requisitos, componentes reales y envolventes](#subapartado-5-1-requisitos-componentes-reales-y-envolventes)
+
   - [5.2. Cargas, masas, inercias y comprobaciones mecánicas](#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas)
 
 <a id="apartado-3-componentes-mecanicos-y-ensamblajes"></a>

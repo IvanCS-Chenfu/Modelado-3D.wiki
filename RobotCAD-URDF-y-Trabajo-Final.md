@@ -7,14 +7,23 @@
 ## 📑 Índice de esta hoja
 
 - [6. Modelo robótico, RobotCAD y Gazebo](#apartado-6-modelo-robotico-robotcad-y-gazebo)
+
   - [6.1. Links, joints, ejes y propiedades del modelo](#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo)
+
   - [6.2. RobotCAD y exportación a URDF/Xacro](#subapartado-6-2-robotcad-y-exportacion-a-urdfxacro)
+
   - [6.3. Comprobación del modelo en Gazebo](#subapartado-6-3-comprobacion-del-modelo-en-gazebo)
+
 - [7. Proyecto final: brazo robótico de 6 DoF](#apartado-7-proyecto-final-brazo-robotico-de-6-dof)
+
   - [7.1. Requisitos y arquitectura del brazo](#subapartado-7-1-requisitos-y-arquitectura-del-brazo)
+
   - [7.2. Actuador y articulación de referencia](#subapartado-7-2-actuador-y-articulacion-de-referencia)
+
   - [7.3. Estructura de seis ejes y cableado](#subapartado-7-3-estructura-de-seis-ejes-y-cableado)
+
   - [7.4. Impresión, montaje y validación final](#subapartado-7-4-impresion-montaje-y-validacion-final)
+
 - [Trabajo Final](#trabajo-final)
 
 <a id="apartado-6-modelo-robotico-robotcad-y-gazebo"></a>

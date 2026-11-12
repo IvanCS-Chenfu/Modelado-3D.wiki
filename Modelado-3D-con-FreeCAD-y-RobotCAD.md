@@ -20,30 +20,55 @@ En las secuencias siguientes, las medidas se usan para aprender el flujo. No son
 ## 📑 Índice maestro del tema
 
 - [1. Fundamentos de FreeCAD y modelado paramétrico](#apartado-1-fundamentos-de-freecad-y-modelado-parametrico)
+
   - [1.1. Entorno, documentos, cuerpos y referencias](#subapartado-1-1-entorno-documentos-cuerpos-y-referencias)
+
   - [1.2. Croquis y restricciones geométricas](#subapartado-1-2-croquis-y-restricciones-geometricas)
+
   - [1.3. Operaciones básicas y árbol de diseño](#subapartado-1-3-operaciones-basicas-y-arbol-de-diseno)
+
 - [2. Geometrías complejas y diseño paramétrico robusto](#apartado-2-geometrias-complejas-y-diseno-parametrico-robusto)
+
   - [2.1. Barridos, transiciones, hélices y superficies](#subapartado-2-1-barridos-transiciones-helices-y-superficies)
+
   - [2.2. Parámetros, expresiones y familias de piezas](#subapartado-2-2-parametros-expresiones-y-familias-de-piezas)
+
 - [3. Componentes mecánicos y ensamblajes](Diseno-Mecanico-y-Fabricacion#apartado-3-componentes-mecanicos-y-ensamblajes)
+
   - [3.1. Ejes, rodamientos, fijaciones y transmisiones](Diseno-Mecanico-y-Fabricacion#subapartado-3-1-ejes-rodamientos-fijaciones-y-transmisiones)
+
   - [3.2. Ensamblajes, joints e interferencias](Diseno-Mecanico-y-Fabricacion#subapartado-3-2-ensamblajes-joints-e-interferencias)
+
 - [4. Tolerancias y fabricación aditiva](Diseno-Mecanico-y-Fabricacion#apartado-4-tolerancias-y-fabricacion-aditiva)
+
   - [4.1. Proceso de impresión y preparación de piezas](Diseno-Mecanico-y-Fabricacion#subapartado-4-1-proceso-de-impresion-y-preparacion-de-piezas)
+
   - [4.2. Tolerancias, ajustes y probetas](Diseno-Mecanico-y-Fabricacion#subapartado-4-2-tolerancias-ajustes-y-probetas)
+
 - [5. Criterios de diseño e integración de actuadores](Diseno-Mecanico-y-Fabricacion#apartado-5-criterios-de-diseno-e-integracion-de-actuadores)
+
   - [5.1. Requisitos, componentes reales y envolventes](Diseno-Mecanico-y-Fabricacion#subapartado-5-1-requisitos-componentes-reales-y-envolventes)
+
   - [5.2. Cargas, masas, inercias y comprobaciones mecánicas](Diseno-Mecanico-y-Fabricacion#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas)
+
 - [6. Modelo robótico, RobotCAD y Gazebo](RobotCAD-URDF-y-Trabajo-Final#apartado-6-modelo-robotico-robotcad-y-gazebo)
+
   - [6.1. Links, joints, ejes y propiedades del modelo](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo)
+
   - [6.2. RobotCAD y exportación a URDF/Xacro](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-2-robotcad-y-exportacion-a-urdfxacro)
+
   - [6.3. Comprobación del modelo en Gazebo](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-3-comprobacion-del-modelo-en-gazebo)
+
 - [7. Proyecto final: brazo robótico de 6 DoF](RobotCAD-URDF-y-Trabajo-Final#apartado-7-proyecto-final-brazo-robotico-de-6-dof)
+
   - [7.1. Requisitos y arquitectura del brazo](RobotCAD-URDF-y-Trabajo-Final#subapartado-7-1-requisitos-y-arquitectura-del-brazo)
+
   - [7.2. Actuador y articulación de referencia](RobotCAD-URDF-y-Trabajo-Final#subapartado-7-2-actuador-y-articulacion-de-referencia)
+
   - [7.3. Estructura de seis ejes y cableado](RobotCAD-URDF-y-Trabajo-Final#subapartado-7-3-estructura-de-seis-ejes-y-cableado)
+
   - [7.4. Impresión, montaje y validación final](RobotCAD-URDF-y-Trabajo-Final#subapartado-7-4-impresion-montaje-y-validacion-final)
+
 - [Trabajo Final](RobotCAD-URDF-y-Trabajo-Final#trabajo-final)
 
 ## 🧠 Mapa del tema
