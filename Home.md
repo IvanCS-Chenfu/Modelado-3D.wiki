@@ -2,7 +2,7 @@
 
 > Aprende diseño mecánico paramétrico desde cero y aplícalo a un brazo robótico modular que puedas fabricar por impresión 3D y revisar en Gazebo.
 
-Esta wiki recorre desde los primeros croquis hasta un modelo de seis articulaciones. El texto teórico y las secuencias de trabajo están desarrollados; los archivos de práctica, ejercicios, imágenes y vídeos figuran como TODO para una fase posterior.
+Esta wiki recorre desde los primeros croquis hasta un modelo de seis articulaciones. Los ejemplos prácticos se incorporan gradualmente: ya hay recursos descargables para algunos subapartados y otros siguen pendientes.
 
 > [!IMPORTANT]
 > Los objetivos iniciales del brazo son 6 DoF, 1 m de alcance, 1 kg de carga útil y un presupuesto máximo objetivo de 900 €. Son metas pendientes de dimensionamiento y comprobación. Los actuadores del texto de partida son candidatos, no una lista de compra confirmada.
@@ -47,9 +47,9 @@ flowchart LR
 
 ## 🧪 Recursos pendientes
 
-- **TODO — Archivos FreeCAD:** preparar piezas paramétricas de práctica para croquis, operaciones, barridos, Loft, alojamientos y ensamblajes; permitirán abrir, modificar y comparar modelos.
+- **TODO — Archivos FreeCAD:** preparar piezas paramétricas de práctica para croquis, operaciones, Loft, hélices, alojamientos y ensamblajes; permitirán abrir, modificar y comparar modelos. El ejemplo de barrido del subapartado 2.1 ya está disponible en su página.
 - **TODO — Probetas de impresión:** preparar geometrías de agujeros, ejes y acoples, además de una hoja para anotar material, parámetros y medidas reales; servirá para fijar holguras con datos de la impresora utilizada.
-- **TODO — Imágenes y vídeos:** guiones y capturas para las secuencias de FreeCAD, joints, exportación con RobotCAD y carga en Gazebo. El vídeo lo grabará el usuario.
+- **TODO — Imágenes y vídeos:** faltan recursos de varias secuencias de FreeCAD, joints, exportación con RobotCAD y carga en Gazebo. El ejemplo de barrido de 2.1 ya incluye imagen y vídeo; los vídeos pendientes los grabará el usuario.
 - **TODO — Herramientas intercambiables:** desarrollar los modelos CAD de una pinza, un módulo de destornillador y una superficie plana que compartan la interfaz de muñeca definida para el brazo.
 
 ## 🔗 Conexiones

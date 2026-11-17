@@ -353,12 +353,20 @@ Un **Sweep** desplaza un perfil a lo largo de una trayectoria. Un **Loft** const
 
 #### Crear un conducto con un barrido
 
-1. Crea una trayectoria como croquis o curva. Dibuja, por ejemplo, una línea con un arco tangente para representar un recorrido curvo.
-2. Crea un segundo croquis en un plano normal al inicio de la trayectoria. Dibuja un círculo o una sección anular si el conducto debe ser hueco.
-3. Comprueba que el perfil está cerrado y que su plano cruza el inicio de la trayectoria de forma coherente.
+1. Crea un croquis para la trayectoria y dibuja un arco abierto que empiece en el origen; en esta práctica se usa un arco semicircular.
+2. Crea un segundo croquis en un plano normal a la tangente inicial de la trayectoria. Aquí se usa el plano XZ y un círculo de 3 mm de diámetro.
+3. Comprueba que el perfil está cerrado, centrado en el inicio de la trayectoria y orientado perpendicularmente a ella.
 4. Selecciona el perfil y utiliza **Part → Sweep** o la operación equivalente disponible. Añade la trayectoria como objeto de barrido.
 5. Revisa orientación, transición y solidez en la vista previa. Si el perfil se tuerce, cambia la orientación o divide la curva en segmentos más controlables.
 6. Confirma y verifica que el resultado es un sólido válido. Si es una cara o una shell, revisa cierre y continuidad del perfil.
+
+**Vídeo de la práctica:** [abrir `2.1.Barrido.webm`](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/2-Geometrias/2.1.Barrido.webm). Muestra la creación de la trayectoria curva, el perfil circular y el resultado del barrido.
+
+**Archivo editable:** [descargar `2.1.Barrido.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/2-Geometrias/2.1.Barrido.FCStd?raw=1). Contiene el perfil circular de 3 mm y el sólido obtenido al desplazarlo por la trayectoria.
+
+<p align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/2-Geometrias/2.1.Barrido.png?raw=1" alt="Conducto curvo de sección circular creado con Part Sweep en FreeCAD" />
+</p>
 
 #### Construir una transición con Loft
 
@@ -382,7 +390,7 @@ Las superficies permiten representar envolventes sin cerrar necesariamente un s�
 | Hélice | La trayectoria gira mientras avanza axialmente. | Paso, radio, altura y coste geométrico. |
 
 > [!NOTE]
-> **TODO — Archivos y demostración:** crear modelos `.FCStd` de barrido, transición Loft y hélice, y capturar los perfiles/trayectorias junto al resultado; permitirá comparar qué entrada controla cada forma.
+> **Pendiente — Loft y hélice:** crear modelos `.FCStd` de una transición Loft y una geometría helicoidal, con capturas de sus perfiles, trayectorias y resultados. Servirán para comparar qué entradas controla cada operación; el ejemplo de barrido ya está disponible arriba.
 
 #### Errores frecuentes
 
