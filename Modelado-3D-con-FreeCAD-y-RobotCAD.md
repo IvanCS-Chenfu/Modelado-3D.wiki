@@ -135,10 +135,10 @@ Un modelo paramétrico está formado por objetos y relaciones. El documento cont
 
 #### Recursos de la práctica
 
-- **Vídeo (46,5 s):** [reproducir el recorrido de los seis pasos](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/repo/Figuras/1-Fundamentos/1.1.Entorno.webm). Muestra desde la creación y guardado del documento hasta el croquis sobre el plano XY.
-- **Archivo editable:** [descargar `1.1.Entorno.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/repo/Ejercicios/1-Fundamentos/1.1.Entorno.FCStd?raw=1). Contiene el `Body` y un croquis vacío creado sobre XY para que puedas inspeccionar el árbol y las referencias en FreeCAD.
+- **Vídeo (46,5 s):** [reproducir el recorrido de los seis pasos](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/1-Fundamentos/1.1.Entorno.webm). Muestra desde la creación y guardado del documento hasta el croquis sobre el plano XY.
+- **Archivo editable:** [descargar `1.1.Entorno.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/1-Fundamentos/1.1.Entorno.FCStd?raw=1). Contiene el `Body` y un croquis vacío creado sobre XY para que puedas inspeccionar el árbol y las referencias en FreeCAD.
 
-![Captura del croquis vacío abierto en Sketcher sobre el plano XY, con el origen y los ejes visibles](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/repo/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1)
+![Captura del croquis vacío abierto en Sketcher sobre el plano XY, con el origen y los ejes visibles](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1)
 
 > [!NOTE]
 > **Pendiente — Diagrama:** representar la relación documento → `Body` → croquis → operaciones → sólido, identificando los objetos que aparecen en el árbol. Servirá para anticipar cómo crecerá el modelo al añadir operaciones.
