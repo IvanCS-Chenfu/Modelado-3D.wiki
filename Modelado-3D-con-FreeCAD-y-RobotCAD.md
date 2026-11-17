@@ -133,16 +133,13 @@ Un modelo paramétrico está formado por objetos y relaciones. El documento cont
 5. Crea un croquis sobre ese plano. FreeCAD abre el editor de Sketcher; el plano del croquis define el marco local de sus geometrías.
 6. Termina el croquis y observa que aparece anidado en el `Body`. Al crear la primera operación, ese croquis pasará a ser una entrada del historial de la pieza.
 
-[1.1.Entorno.webm](https://github.com/user-attachments/assets/40309126-4991-4fac-b3b0-2f992f3c213e)
+**Vídeo (42,7 s):** [reproducir el recorrido de los seis pasos](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/1-Fundamentos/1.1.Entorno.webm).
 
 #### Recursos de la práctica
 
 - **Archivo editable:** [descargar `1.1.Entorno.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/1-Fundamentos/1.1.Entorno.FCStd?raw=1). Contiene el `Body` y un croquis vacío creado sobre XY para que puedas inspeccionar el árbol y las referencias en FreeCAD.
 
-![Captura del croquis vacío abierto en Sketcher sobre el plano XY, con el origen y los ejes visibles](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1)
-
-> [!NOTE]
-> **Pendiente — Vídeo y captura:** sustituir estos recursos por nuevas tomas de FreeCAD donde se distingan claramente el `Sketch` sobre XY, el `Body` y las referencias de `Origin`. Servirán para relacionar el croquis visible con su posición en el árbol.
+![Árbol del documento en FreeCAD con el Body «Pieza», Origin y Sketch visibles](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1)
 
 Una referencia a un plano de origen suele sobrevivir mejor a cambios que una referencia directa a una cara generada por una operación anterior. Las caras pueden dividirse o cambiar de identidad cuando se edita el modelo; por eso conviene basar las dimensiones funcionales en planos, ejes, croquis maestros o datums cuando el diseño lo necesite.
 
