@@ -133,6 +133,16 @@ Un modelo paramétrico está formado por objetos y relaciones. El documento cont
 5. Crea un croquis sobre ese plano. FreeCAD abre el editor de Sketcher; el plano del croquis define el marco local de sus geometrías.
 6. Termina el croquis y observa que aparece anidado en el `Body`. Al crear la primera operación, ese croquis pasará a ser una entrada del historial de la pieza.
 
+#### Recursos de la práctica
+
+- **Vídeo (46,5 s):** [reproducir el recorrido de los seis pasos](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/repo/Figuras/1-Fundamentos/1.1.Entorno.webm). Muestra desde la creación y guardado del documento hasta el croquis sobre el plano XY.
+- **Archivo editable:** [descargar `1.1.Entorno.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/repo/Ejercicios/1-Fundamentos/1.1.Entorno.FCStd?raw=1). Contiene el `Body` y un croquis vacío creado sobre XY para que puedas inspeccionar el árbol y las referencias en FreeCAD.
+
+![Captura del croquis vacío abierto en Sketcher sobre el plano XY, con el origen y los ejes visibles](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/repo/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1)
+
+> [!NOTE]
+> **Pendiente — Diagrama:** representar la relación documento → `Body` → croquis → operaciones → sólido, identificando los objetos que aparecen en el árbol. Servirá para anticipar cómo crecerá el modelo al añadir operaciones.
+
 Una referencia a un plano de origen suele sobrevivir mejor a cambios que una referencia directa a una cara generada por una operación anterior. Las caras pueden dividirse o cambiar de identidad cuando se edita el modelo; por eso conviene basar las dimensiones funcionales en planos, ejes, croquis maestros o datums cuando el diseño lo necesite.
 
 | Objeto | Función en el modelo |
@@ -142,9 +152,6 @@ Una referencia a un plano de origen suele sobrevivir mejor a cambios que una ref
 | Croquis | Define perfiles y trayectorias en un plano. |
 | Operación | Añade, quita o transforma material y conserva sus parámetros. |
 | Plano/eje de origen | Proporciona una referencia inicial estable para situar geometría. |
-
-> [!NOTE]
-> **TODO — Diagrama y capturas:** mostrar la interfaz inicial, el árbol con un `Body` y los planos de origen; ayudará a ubicar las zonas de trabajo antes de crear la primera pieza.
 
 > [!NOTE]
 > Una pieza mecánica puede requerir varios sólidos o componentes. No fuerces todo el conjunto dentro de un único `Body`: los componentes que se moverán o fabricarán por separado deben conservar una estructura adecuada para ensamblarlos.
