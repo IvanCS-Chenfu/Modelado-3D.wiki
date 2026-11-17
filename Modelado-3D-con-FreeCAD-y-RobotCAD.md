@@ -141,11 +141,8 @@ Un modelo paramétrico está formado por objetos y relaciones. El documento cont
 
 ![Captura del croquis vacío abierto en Sketcher sobre el plano XY, con el origen y los ejes visibles](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1)
 
-![Diagrama del árbol en FreeCAD con documento, Body, Origin y un croquis vacío sobre XY, junto a los ejes X e Y](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Estructura-del-modelo.png?raw=1)
-
-[Descargar el diagrama en SVG editable](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Estructura-del-modelo.svg?raw=1).
-
-El diagrama representa el mismo estado que el archivo de práctica: un documento guardado, su `Body`, las referencias de `Origin` y un croquis vacío sobre XY.
+> [!NOTE]
+> **Pendiente — Vídeo y captura:** sustituir estos recursos por nuevas tomas de FreeCAD donde se distingan claramente el `Sketch` sobre XY, el `Body` y las referencias de `Origin`. Servirán para relacionar el croquis visible con su posición en el árbol.
 
 Una referencia a un plano de origen suele sobrevivir mejor a cambios que una referencia directa a una cara generada por una operación anterior. Las caras pueden dividirse o cambiar de identidad cuando se edita el modelo; por eso conviene basar las dimensiones funcionales en planos, ejes, croquis maestros o datums cuando el diseño lo necesite.
 
