@@ -360,7 +360,7 @@ Un **Sweep** desplaza un perfil a lo largo de una trayectoria. Un **Loft** const
 5. Revisa orientación, transición y solidez en la vista previa. Si el perfil se tuerce, cambia la orientación o divide la curva en segmentos más controlables.
 6. Confirma y verifica que el resultado es un sólido válido. Si es una cara o una shell, revisa cierre y continuidad del perfil.
 
-**Vídeo de la práctica:** [abrir `2.1.Barrido.webm`](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/2-Geometrias/2.1.Barrido.webm). Muestra la creación de la trayectoria curva, el perfil circular y el resultado del barrido.
+[2.1.Barrido.webm](https://github.com/user-attachments/assets/2a24f28e-3ac4-4681-b67e-9b05a23ab3b1)
 
 **Archivo editable:** [descargar `2.1.Barrido.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/2-Geometrias/2.1.Barrido.FCStd?raw=1). Contiene el perfil circular de 3 mm y el sólido obtenido al desplazarlo por la trayectoria.
 
