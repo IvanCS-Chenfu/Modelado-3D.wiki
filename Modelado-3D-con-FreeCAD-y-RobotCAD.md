@@ -271,6 +271,8 @@ Part Design crea un sólido mediante una secuencia de operaciones aditivas y sus
 
 [1.3.Placa.webm](https://github.com/user-attachments/assets/d31f1257-7444-4fbc-a15d-e56922980909)
 
+**Copia descargable:** [`1.3.Placa.webm` (9,33 MB)](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/1-Fundamentos/1.3.Placa.webm).
+
 **Archivo editable:** [descargar `1.3.Placa.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/1-Fundamentos/1.3.Placa.FCStd?raw=1). Incluye el perfil de 60 × 40 mm, la extrusión de 6 mm y cuatro agujeros pasantes de 5 mm.
 
 <p align="center">
@@ -295,9 +297,6 @@ Part Design crea un sólido mediante una secuencia de operaciones aditivas y sus
 | Pocket corta en la dirección incorrecta o no atraviesa. | Revisa la orientación del croquis, la dirección y el tipo de profundidad. |
 | Un cambio de cota rompe el modelo. | Localiza la primera operación con error; revisa referencias a caras y el orden de las operaciones. |
 | Añadir fillets demasiado grandes al principio. | Déjalos hacia el final: son sensibles a cambios de arista y pueden hacer fallar operaciones siguientes. |
-
-> [!NOTE]
-> **Pendiente — Variante paramétrica:** guardar una segunda versión con una cota modificada y comprobar que el árbol se recomputa sin errores; servirá para practicar cómo los cambios afectan a las operaciones dependientes.
 
 #### Resumen
 
