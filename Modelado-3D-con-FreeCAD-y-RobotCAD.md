@@ -139,7 +139,9 @@ Un modelo paramétrico está formado por objetos y relaciones. El documento cont
 
 - **Archivo editable:** [descargar `1.1.Entorno.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/1-Fundamentos/1.1.Entorno.FCStd?raw=1). Contiene el `Body` y un croquis vacío creado sobre XY para que puedas inspeccionar el árbol y las referencias en FreeCAD.
 
-![Árbol del documento en FreeCAD con el Body «Pieza», Origin y Sketch visibles](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1)
+<p align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1" alt="Árbol del documento en FreeCAD con el Body Pieza, Origin y Sketch visibles" />
+</p>
 
 Una referencia a un plano de origen suele sobrevivir mejor a cambios que una referencia directa a una cara generada por una operación anterior. Las caras pueden dividirse o cambiar de identidad cuando se edita el modelo; por eso conviene basar las dimensiones funcionales en planos, ejes, croquis maestros o datums cuando el diseño lo necesite.
 
