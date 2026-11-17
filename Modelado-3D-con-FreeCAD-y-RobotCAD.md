@@ -269,6 +269,14 @@ Part Design crea un sólido mediante una secuencia de operaciones aditivas y sus
 8. Renombra croquis y operaciones con nombres descriptivos, por ejemplo `Perfil_placa`, `Espesor_placa` y `Agujeros_fijacion`.
 9. Cambia el ancho o la separación de agujeros y comprueba si el árbol se recomputa sin errores.
 
+**Vídeo de la práctica:** [ver `1.3.Placa.webm`](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/1-Fundamentos/1.3.Placa.webm).
+
+**Archivo editable:** [descargar `1.3.Placa.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/1-Fundamentos/1.3.Placa.FCStd?raw=1). Incluye el perfil de 60 × 40 mm, la extrusión de 6 mm y cuatro agujeros pasantes de 5 mm.
+
+<p align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.3.Placa.png?raw=1" alt="Placa de 60 por 40 mm y 6 mm de espesor con cuatro agujeros pasantes, modelada en FreeCAD" />
+</p>
+
 **Pad** extruye un perfil; **Pocket** sustrae material; **Hole** crea taladros con parámetros de rosca/avellanado según opciones; **Revolution** genera geometría girando un perfil alrededor de un eje; **Pattern** repite una operación; **Fillet** redondea y **Chamfer** bisela aristas. Estas operaciones no son decoración: conviene incorporarlas cuando cumplen una función geométrica o de fabricación.
 
 #### Diseñar el árbol para que sobreviva a cambios
@@ -289,7 +297,7 @@ Part Design crea un sólido mediante una secuencia de operaciones aditivas y sus
 | Añadir fillets demasiado grandes al principio. | Déjalos hacia el final: son sensibles a cambios de arista y pueden hacer fallar operaciones siguientes. |
 
 > [!NOTE]
-> **TODO — Archivo FreeCAD:** entregar la placa paramétrica de la secuencia y una variante con una cota modificada; servirá para comprobar que los agujeros y operaciones posteriores siguen funcionando.
+> **Pendiente — Variante paramétrica:** guardar una segunda versión con una cota modificada y comprobar que el árbol se recomputa sin errores; servirá para practicar cómo los cambios afectan a las operaciones dependientes.
 
 #### Resumen
 
