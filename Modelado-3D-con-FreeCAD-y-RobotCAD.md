@@ -141,8 +141,11 @@ Un modelo paramétrico está formado por objetos y relaciones. El documento cont
 
 ![Captura del croquis vacío abierto en Sketcher sobre el plano XY, con el origen y los ejes visibles](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Entorno.png?raw=1)
 
-> [!NOTE]
-> **Pendiente — Diagrama:** representar la relación documento → `Body` → croquis → operaciones → sólido, identificando los objetos que aparecen en el árbol. Servirá para anticipar cómo crecerá el modelo al añadir operaciones.
+![Diagrama del árbol del documento en FreeCAD: documento, Body, Origin, Sketch y operación; la operación genera la forma sólida 3D](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Estructura-del-modelo.png?raw=1)
+
+[Descargar el diagrama en SVG editable](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.1.Estructura-del-modelo.svg?raw=1).
+
+El diagrama muestra `Pad / Pocket` como la operación siguiente: el archivo de práctica actual contiene un documento, un `Body` y un croquis vacío; la forma sólida aparece al añadir la primera operación.
 
 Una referencia a un plano de origen suele sobrevivir mejor a cambios que una referencia directa a una cara generada por una operación anterior. Las caras pueden dividirse o cambiar de identidad cuando se edita el modelo; por eso conviene basar las dimensiones funcionales en planos, ejes, croquis maestros o datums cuando el diseño lo necesite.
 
