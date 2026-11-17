@@ -269,7 +269,7 @@ Part Design crea un sólido mediante una secuencia de operaciones aditivas y sus
 8. Renombra croquis y operaciones con nombres descriptivos, por ejemplo `Perfil_placa`, `Espesor_placa` y `Agujeros_fijacion`.
 9. Cambia el ancho o la separación de agujeros y comprueba si el árbol se recomputa sin errores.
 
-**Vídeo de la práctica:** [ver `1.3.Placa.webm`](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/1-Fundamentos/1.3.Placa.webm).
+[1.3.Placa.webm](https://github.com/user-attachments/assets/d31f1257-7444-4fbc-a15d-e56922980909)
 
 **Archivo editable:** [descargar `1.3.Placa.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/1-Fundamentos/1.3.Placa.FCStd?raw=1). Incluye el perfil de 60 × 40 mm, la extrusión de 6 mm y cuatro agujeros pasantes de 5 mm.
 
