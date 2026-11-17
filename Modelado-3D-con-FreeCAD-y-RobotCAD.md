@@ -198,7 +198,7 @@ Un croquis describe una sección o trayectoria en dos dimensiones. Dibujar una l
 6. Revisa el indicador de grados de libertad. Arrastra un punto o segmento: si el croquis aún se mueve de una forma no deseada, faltan restricciones; si Sketcher avisa de redundancia o inconsistencia, revisa las restricciones repetidas o incompatibles.
 7. Cambia las cotas y comprueba si el perfil conserva la forma y la relación con el origen que esperas.
 
-**Vídeo:** [ver la construcción del croquis y sus restricciones](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.2.Croquis.webm?raw=1).
+[1.2.Croquis.webm](https://github.com/user-attachments/assets/14fce8a2-233f-4e49-8208-86fd16132fd9)
 
 **Archivo editable:** [descargar `1.2.Croquis.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/1-Fundamentos/1.2.Croquis.FCStd?raw=1). Contiene un rectángulo de 40 × 50 mm totalmente restringido, con una esquina coincidente con el origen.
 
