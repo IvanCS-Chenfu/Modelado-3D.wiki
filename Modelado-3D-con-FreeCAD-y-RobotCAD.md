@@ -133,7 +133,7 @@ Un modelo paramétrico está formado por objetos y relaciones. El documento cont
 5. Crea un croquis sobre ese plano. FreeCAD abre el editor de Sketcher; el plano del croquis define el marco local de sus geometrías.
 6. Termina el croquis y observa que aparece anidado en el `Body`. Al crear la primera operación, ese croquis pasará a ser una entrada del historial de la pieza.
 
-**Vídeo (42,7 s):** [reproducir el recorrido de los seis pasos](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/1-Fundamentos/1.1.Entorno.webm).
+[1.1.Entorno.webm](https://github.com/user-attachments/assets/ae5bfc9a-fe71-47ab-8102-831b0c13dbdd)
 
 #### Recursos de la práctica
 
