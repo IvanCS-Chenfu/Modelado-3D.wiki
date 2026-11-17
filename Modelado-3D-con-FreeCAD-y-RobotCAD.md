@@ -196,7 +196,15 @@ Un croquis describe una sección o trayectoria en dos dimensiones. Dibujar una l
 4. Añade cotas dimensionales para ancho y alto. Usa una restricción horizontal y otra vertical entre puntos cuando esas dimensiones sean las que definen la intención del perfil.
 5. Fija la relación del rectángulo con el origen: por ejemplo, usa simetría respecto a los ejes o establece la distancia de una esquina a los ejes.
 6. Revisa el indicador de grados de libertad. Arrastra un punto o segmento: si el croquis aún se mueve de una forma no deseada, faltan restricciones; si Sketcher avisa de redundancia o inconsistencia, revisa las restricciones repetidas o incompatibles.
-7. Cambia las cotas y comprueba si el perfil conserva la forma y centrado que esperas.
+7. Cambia las cotas y comprueba si el perfil conserva la forma y la relación con el origen que esperas.
+
+**Vídeo:** [ver la construcción del croquis y sus restricciones](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.2.Croquis.webm?raw=1).
+
+**Archivo editable:** [descargar `1.2.Croquis.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/1-Fundamentos/1.2.Croquis.FCStd?raw=1). Contiene un rectángulo de 40 × 50 mm totalmente restringido, con una esquina coincidente con el origen.
+
+<p align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/1-Fundamentos/1.2.Croquis.png?raw=1" alt="Croquis de 40 por 50 mm totalmente restringido en Sketcher, con las cotas y el árbol del documento visibles" />
+</p>
 
 El color o estado visual del croquis puede ayudar a identificar si está subrestringido, pero el criterio útil es el comportamiento: ¿puede moverse o deformarse de una forma no prevista? No se recomienda bloquear indiscriminadamente toda la geometría con una restricción `Block`, porque eso puede ocultar la intención dimensional que después necesitas modificar.
 
@@ -216,7 +224,7 @@ Piensa en cada elemento geométrico como algo que puede cambiar de posición, or
 Una restricción redundante no significa que el croquis sea “más preciso”: significa que hay una condición duplicada o derivable de otras. Una cota de referencia, en cambio, muestra un valor calculado sin imponerlo al solucionador.
 
 > [!NOTE]
-> **TODO — Vídeo y archivo de práctica:** grabar la construcción de un croquis con grados de libertad visibles y entregar un `.FCStd` con estados subrestringido, bien restringido y redundante para que el lector diagnostique cada caso.
+> **Pendiente — Diagnóstico de restricciones:** el vídeo y el archivo actuales muestran cómo construir y dejar totalmente restringido un rectángulo. Falta añadir variantes guardadas subrestringida y redundante o inconsistente para que el lector practique el diagnóstico de esos estados.
 
 #### Errores frecuentes
 
