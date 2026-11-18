@@ -376,7 +376,7 @@ Un **Sweep** desplaza un perfil a lo largo de una trayectoria. Un **Loft** const
 4. Decide si el resultado debe ser sólido, superficie reglada o transición suave según la función de la pieza.
 5. Revisa si aparecen torsiones, pliegues o autointersecciones. Mueve secciones, simplifica perfiles o añade una sección intermedia para guiar la forma.
 
-**Vídeo de la práctica:** [abrir `2.1.Loft.webm`](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/2-Geometrias/2.1.Loft.webm). Muestra dos secciones circulares en planos separados y la creación de una transición cónica con Loft.
+[2.1.Loft.webm](https://github.com/user-attachments/assets/f8cbf2a2-bbfe-4758-85c1-c6c711dba2e6)
 
 **Archivo editable:** [descargar `2.1.Loft.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/2-Geometrias/2.1.Loft.FCStd?raw=1). Contiene dos círculos coaxiales de 20 mm y 10 mm de diámetro, separados 30 mm, y el sólido Loft resultante.
 
