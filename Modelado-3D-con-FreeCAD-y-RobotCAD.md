@@ -223,8 +223,7 @@ Piensa en cada elemento geométrico como algo que puede cambiar de posición, or
 
 Una restricción redundante no significa que el croquis sea “más preciso”: significa que hay una condición duplicada o derivable de otras. Una cota de referencia, en cambio, muestra un valor calculado sin imponerlo al solucionador.
 
-> [!NOTE]
-> **Pendiente — Diagnóstico de restricciones:** el vídeo y el archivo actuales muestran cómo construir y dejar totalmente restringido un rectángulo. Falta añadir variantes guardadas subrestringida y redundante o inconsistente para que el lector practique el diagnóstico de esos estados.
+El vídeo muestra cómo disminuyen los grados de libertad al añadir restricciones y termina con el croquis totalmente restringido. La imagen permite reconocer ese estado final; la explicación anterior describe cómo interpretar grados de libertad y detectar restricciones redundantes o incompatibles.
 
 #### Errores frecuentes
 
