@@ -431,30 +431,28 @@ Sweep controla una sección que recorre una trayectoria; Loft controla cómo cam
 
 Una pieza reutilizable separa las dimensiones de diseño de las operaciones que las consumen. FreeCAD permite usar expresiones y hojas de cálculo para reunir medidas relacionadas y derivar unas de otras.
 
-#### Crear una tabla de parámetros
+#### Crear una base controlada por parámetros
 
-1. Crea un `Body` para un soporte con dos orejas de fijación.
-2. Añade una hoja de cálculo al documento y renómbrala, por ejemplo, `Parametros`.
-3. Introduce magnitudes con unidades: ancho de soporte, diámetro del eje, separación entre fijaciones y espesor.
-4. Asigna alias comprensibles a las celdas con parámetros principales; los alias hacen más legibles las expresiones.
-5. En las cotas del croquis, utiliza expresiones que referencien las celdas. Si la sintaxis o los nombres de propiedades difieren en tu versión, consulta el editor de expresiones y la documentación de esa versión.
-6. Cambia un valor maestro y comprueba que las dimensiones dependientes se actualizan.
-7. Guarda variantes como configuraciones separadas o como copias documentadas si tienen interfaces incompatibles.
+La práctica usa una base rectangular sencilla para mostrar cómo una hoja de cálculo puede conducir las cotas de un croquis y la longitud de un `Pad`. No pretende definir un soporte mecánico listo para fabricar: su objetivo es hacer visibles las relaciones paramétricas.
 
-Una familia paramétrica no significa que cualquier parámetro pueda tomar cualquier valor. Define límites geométricos y funcionales: una oreja demasiado estrecha puede perder material alrededor de un agujero; una pared muy fina puede no imprimirse de forma fiable. Las expresiones automatizan dependencias, pero no sustituyen decisiones mecánicas.
+1. Crea un documento de Part Design con un `Body` y una hoja de cálculo. En el archivo de práctica, FreeCAD la muestra como `Spreadsheet` en el árbol.
+2. Introduce tres valores: altura `120`, anchura `50` y espesor `80`. Asigna los alias `altura_base`, `anchura_base` y `espesor_base` a las celdas correspondientes.
+3. Crea un croquis rectangular en el plano XY y céntralo respecto al origen. Acota un lado horizontal y otro vertical.
+4. En la cota horizontal, usa la expresión `Spreadsheet.anchura_base`; en la vertical, `Spreadsheet.altura_base`.
+5. Cierra el croquis y crea un `Pad`. En la propiedad `Length`, usa `Spreadsheet.espesor_base`.
+6. Cambia uno de los valores de la hoja y comprueba que FreeCAD actualiza la dimensión del croquis o la extrusión correspondiente.
 
-> [!NOTE]
-> **TODO — Archivo de práctica:** proporcionar una familia de dos soportes con hoja de parámetros y pedir que se cambie diámetro de eje y separación de fijaciones; comprobará dependencias y rangos geométricos válidos.
+En este ejemplo, las dos cotas del perfil dependen de la hoja y la profundidad del `Pad` depende del tercer parámetro. Los alias permiten reconocer la intención de cada celda sin tener que recordar sus coordenadas, como `B1` o `B3`.
 
-#### Ejemplo de expresión breve
+[2.2.SoporteParametrico.webm](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/2-Geometrias/2.2.SoporteParametrico.webm)
 
-Una separación derivada del ancho podría expresarse conceptualmente así:
+**Archivo editable:** [descargar `2.2.SoporteParametrico.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/2-Geometrias/2.2.SoporteParametrico.FCStd?raw=1). Contiene el croquis rectangular y el `Pad` relacionados con los tres alias de la hoja `Spreadsheet`.
 
-```text
-separacion = ancho_soporte - 2 * margen_lateral
-```
+<p align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/2-Geometrias/2.2.SoporteParametrico.png?raw=1" alt="Hoja de cálculo Spreadsheet en FreeCAD con los valores y alias que controlan la base rectangular" />
+</p>
 
-El nombre exacto de los alias y la unidad de cada celda deben coincidir con el documento. Revisa que la operación no mezcle longitudes con números sin unidad ni cree una dependencia circular.
+La captura muestra la hoja de parámetros; el vídeo muestra la edición del modelo. Abre el archivo editable para inspeccionar cómo se enlazan los alias con las cotas del croquis y la propiedad `Length` del `Pad`.
 
 #### Robustez y cambios
 

@@ -47,9 +47,9 @@ flowchart LR
 
 ## 🧪 Recursos pendientes
 
-- **TODO — Archivos FreeCAD:** preparar piezas paramétricas de práctica para croquis, operaciones, Loft, hélices, alojamientos y ensamblajes; permitirán abrir, modificar y comparar modelos. El ejemplo de barrido del subapartado 2.1 ya está disponible en su página.
+- **TODO — Archivos FreeCAD:** preparar piezas paramétricas de práctica para croquis, operaciones, Loft, alojamientos y ensamblajes; permitirán abrir, modificar y comparar modelos. Ya están publicados los ejemplos de barrido y Loft de 2.1 y la base paramétrica de 2.2.
 - **TODO — Probetas de impresión:** preparar geometrías de agujeros, ejes y acoples, además de una hoja para anotar material, parámetros y medidas reales; servirá para fijar holguras con datos de la impresora utilizada.
-- **TODO — Imágenes y vídeos:** faltan recursos de varias secuencias de FreeCAD, joints, exportación con RobotCAD y carga en Gazebo. El ejemplo de barrido de 2.1 ya incluye imagen y vídeo; los vídeos pendientes los grabará el usuario.
+- **TODO — Imágenes y vídeos:** faltan recursos de varias secuencias de FreeCAD, joints, exportación con RobotCAD y carga en Gazebo. Barrido y Loft de 2.1 incluyen imagen y vídeo; 2.2 incluye un vídeo y una captura de su hoja de parámetros. Los vídeos pendientes los grabará el usuario.
 - **TODO — Herramientas intercambiables:** desarrollar los modelos CAD de una pinza, un módulo de destornillador y una superficie plana que compartan la interfaz de muñeca definida para el brazo.
 
 ## 🔗 Conexiones
