@@ -376,6 +376,14 @@ Un **Sweep** desplaza un perfil a lo largo de una trayectoria. Un **Loft** const
 4. Decide si el resultado debe ser sólido, superficie reglada o transición suave según la función de la pieza.
 5. Revisa si aparecen torsiones, pliegues o autointersecciones. Mueve secciones, simplifica perfiles o añade una sección intermedia para guiar la forma.
 
+**Vídeo de la práctica:** [abrir `2.1.Loft.webm`](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/2-Geometrias/2.1.Loft.webm). Muestra dos secciones circulares en planos separados y la creación de una transición cónica con Loft.
+
+**Archivo editable:** [descargar `2.1.Loft.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/2-Geometrias/2.1.Loft.FCStd?raw=1). Contiene dos círculos coaxiales de 20 mm y 10 mm de diámetro, separados 30 mm, y el sólido Loft resultante.
+
+<p align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/2-Geometrias/2.1.Loft.png?raw=1" alt="Transición cónica maciza creada con Loft entre dos círculos" />
+</p>
+
 #### Hélices y superficies
 
 Una hélice se define mediante parámetros como radio, paso, altura o número de vueltas. Puede servir de trayectoria para una rosca o un canal helicoidal; el paso es la distancia axial por vuelta. Modelar una rosca completa con geometría detallada aumenta mucho el número de caras, por lo que para visualización, fabricación o URDF puede convenir simplificarla o representarla mediante una geometría funcional equivalente.
@@ -390,7 +398,7 @@ Las superficies permiten representar envolventes sin cerrar necesariamente un s�
 | Hélice | La trayectoria gira mientras avanza axialmente. | Paso, radio, altura y coste geométrico. |
 
 > [!NOTE]
-> **Pendiente — Loft y hélice:** crear modelos `.FCStd` de una transición Loft y una geometría helicoidal, con capturas de sus perfiles, trayectorias y resultados. Servirán para comparar qué entradas controla cada operación; el ejemplo de barrido ya está disponible arriba.
+> **Pendiente — Hélice:** crear un modelo `.FCStd` de una geometría helicoidal con una captura del eje, el radio y el paso. Servirá para relacionar los parámetros de una hélice con su avance axial; los ejemplos de barrido y Loft ya están disponibles arriba.
 
 #### Errores frecuentes
 
