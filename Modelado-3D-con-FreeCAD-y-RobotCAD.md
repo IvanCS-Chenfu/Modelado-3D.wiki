@@ -397,9 +397,6 @@ Las superficies permiten representar envolventes sin cerrar necesariamente un s�
 | Loft | La sección cambia a lo largo de una transición. | Orden y correspondencia de perfiles; torsión o pliegues. |
 | Hélice | La trayectoria gira mientras avanza axialmente. | Paso, radio, altura y coste geométrico. |
 
-> [!NOTE]
-> **Pendiente — Hélice:** crear un modelo `.FCStd` de una geometría helicoidal con una captura del eje, el radio y el paso. Servirá para relacionar los parámetros de una hélice con su avance axial; los ejemplos de barrido y Loft ya están disponibles arriba.
-
 #### Errores frecuentes
 
 | Error | Cómo corregirlo |
