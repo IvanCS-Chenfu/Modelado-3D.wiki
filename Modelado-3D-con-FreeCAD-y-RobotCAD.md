@@ -444,7 +444,7 @@ La práctica usa una base rectangular sencilla para mostrar cómo una hoja de c�
 
 En este ejemplo, las dos cotas del perfil dependen de la hoja y la profundidad del `Pad` depende del tercer parámetro. Los alias permiten reconocer la intención de cada celda sin tener que recordar sus coordenadas, como `B1` o `B3`.
 
-[2.2.SoporteParametrico.webm](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/2-Geometrias/2.2.SoporteParametrico.webm)
+[2.2.SoporteParametrico.webm](https://github.com/user-attachments/assets/bb53a09d-3436-4ee5-a530-af5cc3ff31f6)
 
 **Archivo editable:** [descargar `2.2.SoporteParametrico.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/2-Geometrias/2.2.SoporteParametrico.FCStd?raw=1). Contiene el croquis rectangular y el `Pad` relacionados con los tres alias de la hoja `Spreadsheet`.
 
