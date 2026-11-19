@@ -168,7 +168,9 @@ Un conjunto mecánico puede tener muchas piezas: rodamientos, poleas, ejes, carc
 
 El documento de práctica reúne tres componentes: un soporte fijo, un rodamiento unido al soporte y un eje con giro relativo. El árbol muestra un `Grounded Joint`, un `Fixed Joint` y un `Revolute Joint`. La captura deja visible el sistema de referencia local del joint revoluto, cuya orientación determina el eje alrededor del que puede girar el eje.
 
-**Archivos de la práctica:** [abrir el documento editable `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Ensamblaje_Revoluto.FCStd?raw=1) · [ver el vídeo del proceso](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Ensamblaje_Revoluto.webm).
+**Archivos de la práctica:** [abrir el documento editable `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Ensamblaje_Revoluto.FCStd?raw=1)
+
+[3.2_Ensamblaje_Revoluto.webm](https://github.com/user-attachments/assets/28616400-9d77-44c2-8fd7-9a337bab6d1d)
 
 <div align="center">
   <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Ensamblaje_Revoluto.png?raw=1" alt="Ensamblaje de soporte, rodamiento y eje con los joints Grounded, Fixed y Revolute y el sistema de referencia local del eje visible" />
