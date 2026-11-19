@@ -61,14 +61,40 @@ El CAD de un componente comercial debe reflejar sus superficies de montaje y dim
 
 Los ejes, rodamientos y fijaciones establecen referencias funcionales. Un modelo de tornillo puede reducirse a su cilindro de paso y cabeza si solo compruebas espacio; para documentación de montaje añade longitud, tipo de cabeza y herramienta requerida. Una correa o engranaje puede representarse mediante geometría simplificada y una relación cinemática si el objetivo es revisar movimiento.
 
+**Práctica del soporte:** [descargar el documento editable](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.1_Soporte_Rodamiento.FCStd?raw=1). La captura muestra el soporte con el rodamiento y el eje colocados; no se incluye vídeo porque esta práctica reutiliza operaciones explicadas anteriormente.
+
+<div align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.1_Soporte_Rodamiento.png?raw=1" alt="Soporte de rodamiento con eje montado en FreeCAD" />
+</div>
+
 #### Importar y simplificar un componente STEP
 
-1. Descarga el archivo desde el fabricante o proveedor autorizado y confirma la variante, número de parte y unidades.
-2. Importa el STEP en el documento de FreeCAD. Conserva una copia original del archivo y crea una versión simplificada separada si el modelo tiene demasiados detalles.
-3. Elimina o sustituye roscas, bobinados, ventilaciones internas y logotipos que no afecten a la envolvente o al montaje.
-4. Conserva planos de acople, ejes, patrón de tornillos, salida del eje y zonas de cable.
-5. Comprueba escala, orientación y centro de referencia midiendo una dimensión publicada en la ficha del producto.
-6. Usa el modelo como una envolvente de integración; añade el soporte en un archivo propio y evita editar directamente un archivo del fabricante si necesitas conservar su procedencia.
+Los actuadores del brazo se han descargado del repositorio de información de [RobStride](https://github.com/RobStride/Product_Information), en la carpeta de modelos **CAN 2.0**. La revisión del STEP debe corresponder al bus y a la variante elegidos; el fabricante también publica modelos CAN FD, que no se deben intercambiar sin comprobar el componente.
+
+| Eje previsto | Modelo | Archivo STEP guardado | Uso en el brazo |
+|---|---|---|---|
+| J2 — hombro | RobStride RS03 | `RS03-20261030.stp` | Envolvente del actuador del hombro. |
+| J3 — codo | RobStride RS02 | `RS02-20261030.stp` | Envolvente del actuador del codo. |
+| J1, J4, J5 y J6 | RobStride EduLite 05 (EL05) | `el05.stp` | Un único archivo de la pieza sirve como fuente para las cuatro instancias del mismo modelo. |
+
+Los archivos están en [`repo/Ejercicios/3-Componentes/Descargas/`](https://github.com/IvanCS-Chenfu/Modelado-3D/tree/main/Ejercicios/3-Componentes/Descargas). Se conserva una copia de cada modelo recibido; no se ha alterado su geometría. El archivo EL05 se reutilizará cuatro veces en el ensamblaje, en lugar de mantener cuatro copias idénticas.
+
+##### Flujo de descarga e importación
+
+1. Abre la carpeta oficial del [RS03](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS03), [RS02](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS02) o [EL05](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/EL05). Comprueba el nombre de la variante y del archivo; no elijas el STEP CAN FD si el diseño usa CAN 2.0.
+2. Descarga el archivo `.stp` y guárdalo en `Ejercicios/3-Componentes/Descargas/`. Anota la carpeta fuente y la revisión para poder rastrear el modelo.
+3. En FreeCAD, abre el documento del conjunto o crea uno nuevo y usa **Archivo → Importar**. Selecciona el STEP. Importa cada tipo de actuador una vez; las cuatro piezas EL05 se colocarán después como instancias del mismo componente.
+4. Comprueba orientación y escala midiendo una dimensión publicada por el fabricante. El STEP sirve como referencia geométrica; la imagen y el vídeo siguientes muestran la importación en FreeCAD.
+5. Guarda el documento de trabajo como `.FCStd`, separado de los archivos descargados. Conserva el STEP original y simplifica una copia solo si los detalles ralentizan el ensamblaje. [Descargar el documento de FreeCAD con el RS03 importado](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.1.Descarga.FCStd?raw=1).
+6. Al simplificar, conserva las caras de acoplamiento, el eje de salida, el patrón de tornillos, conectores y el volumen necesario para montaje, cableado y movimiento. Retira detalles internos únicamente cuando no afecten a esas comprobaciones.
+
+Los modelos proceden del repositorio público del fabricante. En la carpeta consultada no se encontró un archivo de licencia; el directorio de descarga registra fuente, fecha e integridad mediante hashes para identificar las copias incluidas en este material didáctico. Para usos fuera de esta práctica, consulta al fabricante las condiciones aplicables.
+
+**Vídeo:** [ver la importación de un actuador RobStride en FreeCAD](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/3-Componentes/3.1.Descarga.webm).
+
+<div align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.1.Descarga.png?raw=1" alt="Modelo STEP de un actuador RobStride importado en FreeCAD" />
+</div>
 
 | Componente | Dimensiones que suelen ser críticas para integrar | Función de la geometría simplificada |
 |---|---|---|
@@ -78,7 +104,7 @@ Los ejes, rodamientos y fijaciones establecen referencias funcionales. Un modelo
 | Correa/polea | diámetros, separación y plano de correa | revisar recorrido y relación geométrica |
 
 > [!NOTE]
-> **TODO — Archivo FreeCAD:** preparar un soporte con rodamiento, eje y tornillos, con las piezas comerciales simplificadas y medidas funcionales señaladas; permitirá practicar la integración desde una ficha real.
+> La captura y el vídeo muestran el actuador importado. El STEP original está disponible en `Descargas/` para repetir la práctica; el documento `.FCStd` conserva una instancia del RS03 importado.
 
 #### Errores frecuentes
 
@@ -105,7 +131,8 @@ El componente comercial fija interfaces que deben medirse en la fuente. La pieza
 | Fuente | Concepto respaldado |
 |---|---|
 | [FreeCAD: Import and Export](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Import_Export.md) | Flujos de importación/exportación de formatos CAD. |
-| Ficha técnica del componente seleccionado | Dimensiones, interfaz y límites del componente que se use en la práctica. **TODO:** citar la ficha exacta cuando se acuerde el hardware. |
+| [RobStride: Product Information](https://github.com/RobStride/Product_Information) y carpetas oficiales de [RS03](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS03), [RS02](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS02) y [EL05](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/EL05) | Procedencia y nombres de los modelos STEP descargados para practicar la integración de actuadores. |
+| Ficha técnica del componente seleccionado | Dimensiones, interfaz y límites del componente que se use en la práctica. **Pendiente:** consultar la ficha de la variante exacta antes de dimensionar piezas propias. |
 
 <a id="subapartado-3-2-ensamblajes-joints-e-interferencias"></a>
 
