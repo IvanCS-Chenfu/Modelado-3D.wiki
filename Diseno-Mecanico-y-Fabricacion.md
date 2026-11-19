@@ -164,6 +164,18 @@ Un conjunto mecánico puede tener muchas piezas: rodamientos, poleas, ejes, carc
 | Slider | traslación sobre un eje | guía lineal |
 | Cylindrical | giro y traslación coaxiales | eje deslizante y giratorio |
 
+#### Práctica: ensamblaje de un soporte con eje revoluto
+
+El documento de práctica reúne tres componentes: un soporte fijo, un rodamiento unido al soporte y un eje con giro relativo. El árbol muestra un `Grounded Joint`, un `Fixed Joint` y un `Revolute Joint`. La captura deja visible el sistema de referencia local del joint revoluto, cuya orientación determina el eje alrededor del que puede girar el eje.
+
+**Archivos de la práctica:** [abrir el documento editable `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Ensamblaje_Revoluto.FCStd?raw=1) · [ver el vídeo del proceso](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Ensamblaje_Revoluto.webm).
+
+<div align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Ensamblaje_Revoluto.png?raw=1" alt="Ensamblaje de soporte, rodamiento y eje con los joints Grounded, Fixed y Revolute y el sistema de referencia local del eje visible" />
+</div>
+
+Esta práctica comprueba la estructura del ensamblaje y la orientación del eje revoluto. No representa un mecanismo de cuatro barras ni una comprobación de interferencias a lo largo de un recorrido; esas comprobaciones deben hacerse cuando el mecanismo y su movimiento estén definidos.
+
 #### Errores frecuentes
 
 | Error | Cómo corregirlo |
@@ -173,9 +185,6 @@ Un conjunto mecánico puede tener muchas piezas: rodamientos, poleas, ejes, carc
 | Hay sobre-restricción o el solver falla. | Añade joints de uno en uno y elimina relaciones redundantes. |
 | La animación parece correcta, pero piezas chocan. | Revisa interferencias en varias poses y usa geometría de colisión adecuada. |
 | Se interpreta la animación como cálculo de fuerzas. | Trátala como comprobación cinemática; las fuerzas y deformaciones requieren análisis específico. |
-
-> [!NOTE]
-> **TODO — Ensamblaje y vídeo:** entregar un mecanismo de cuatro barras `.FCStd` con joints y límites, más una grabación de su movimiento y revisión de interferencias; enseñará grados de libertad y alcance de la simulación cinemática.
 
 #### Resumen
 
