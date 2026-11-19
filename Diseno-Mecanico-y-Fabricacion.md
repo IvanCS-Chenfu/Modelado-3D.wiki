@@ -90,7 +90,7 @@ Los archivos están en [`repo/Ejercicios/3-Componentes/Descargas/`](https://gith
 
 Los modelos proceden del repositorio público del fabricante. En la carpeta consultada no se encontró un archivo de licencia; el directorio de descarga registra fuente, fecha e integridad mediante hashes para identificar las copias incluidas en este material didáctico. Para usos fuera de esta práctica, consulta al fabricante las condiciones aplicables.
 
-**Vídeo:** [ver la importación de un actuador RobStride en FreeCAD](https://raw.githubusercontent.com/IvanCS-Chenfu/Modelado-3D/main/Figuras/3-Componentes/3.1.Descarga.webm).
+<img width="1779" height="1056" alt="3 1_Soporte_Rodamiento" src="https://github.com/user-attachments/assets/631cc36d-5623-440b-a954-a77a2f93d0bf" />
 
 <div align="center">
   <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.1.Descarga.png?raw=1" alt="Modelo STEP de un actuador RobStride importado en FreeCAD" />
