@@ -132,7 +132,7 @@ El componente comercial fija interfaces que deben medirse en la fuente. La pieza
 |---|---|
 | [FreeCAD: Import and Export](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Import_Export.md) | Flujos de importación/exportación de formatos CAD. |
 | [RobStride: Product Information](https://github.com/RobStride/Product_Information) y carpetas oficiales de [RS03](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS03), [RS02](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS02) y [EL05](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/EL05) | Procedencia y nombres de los modelos STEP descargados para practicar la integración de actuadores. |
-| Ficha técnica del componente seleccionado | Dimensiones, interfaz y límites del componente que se use en la práctica. **Pendiente:** consultar la ficha de la variante exacta antes de dimensionar piezas propias. |
+| [Ficha del RS03 CAN 2.0](https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS03) | Referencia de la variante consultada para comprobar dimensiones de integración antes de dimensionar piezas propias. |
 
 <a id="subapartado-3-2-ensamblajes-joints-e-interferencias"></a>
 
