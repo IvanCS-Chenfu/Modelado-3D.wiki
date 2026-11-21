@@ -138,7 +138,7 @@ El componente comercial fija interfaces que deben medirse en la fuente. La pieza
 
 ### 3.2. Ensamblajes, joints e interferencias
 
-Un ensamblaje organiza componentes y restringe sus movimientos relativos. Un `joint` describe una relación geométrica entre piezas; no demuestra por sí mismo que el mecanismo soporte cargas ni calcula automáticamente fuerzas.
+Un ensamblaje organiza componentes y restringe sus movimientos relativos. Un `joint` describe una relación geométrica entre piezas; no demuestra por sí mismo que el mecanismo soporte cargas ni calcula automáticamente fuerzas. La práctica publicada del soporte, rodamiento y eje sirve como introducción a `Grounded`, `Fixed` y `Revolute`; la actividad siguiente amplía el ejercicio a una cadena cerrada.
 
 #### Crear un ensamblaje revoluto
 
@@ -149,7 +149,7 @@ Un ensamblaje organiza componentes y restringe sus movimientos relativos. Un `jo
 5. Revisa la posición y dirección del eje local del joint. Si el componente aparece desplazado o invertido, corrige los datums o la orientación antes de añadir más relaciones.
 6. Define límites angulares si el mecanismo tiene topes físicos. Registra de dónde salen esos límites: plano de diseño, ficha de componente o espacio libre.
 7. Resuelve el ensamblaje y prueba el movimiento arrastrando el componente o ejecutando una simulación cinemática.
-8. Activa detección o visualización de interferencias durante todo el recorrido. Comprueba no solo los extremos, sino también posiciones intermedias.
+8. Revisa posibles interferencias a lo largo del recorrido. Assembly permite animar el movimiento, pero la documentación del banco no describe un detector continuo de colisiones: inspecciona varias posiciones y verifica geométricamente las zonas dudosas.
 
 Para un movimiento lineal usa un **Slider Joint**; para una unión sin movimiento, un **Fixed Joint**; para rotación y deslizamiento coaxiales, un **Cylindrical Joint**. Las herramientas exactas disponibles dependen de la versión de FreeCAD. La simulación de Assembly puede animar valores de joint; no reemplaza un análisis dinámico ni un solver de contacto físico.
 
@@ -164,19 +164,50 @@ Un conjunto mecánico puede tener muchas piezas: rodamientos, poleas, ejes, carc
 | Slider | traslación sobre un eje | guía lineal |
 | Cylindrical | giro y traslación coaxiales | eje deslizante y giratorio |
 
-#### Práctica: ensamblaje de un soporte con eje revoluto
+#### Práctica introductoria: ensamblaje de un soporte con eje revoluto
 
 El documento de práctica reúne tres componentes: un soporte fijo, un rodamiento unido al soporte y un eje con giro relativo. El árbol muestra un `Grounded Joint`, un `Fixed Joint` y un `Revolute Joint`. La captura deja visible el sistema de referencia local del joint revoluto, cuya orientación determina el eje alrededor del que puede girar el eje.
 
-**Archivos de la práctica:** [abrir el documento editable `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Ensamblaje_Revoluto.FCStd?raw=1)
-
-[3.2_Ensamblaje_Revoluto.webm](https://github.com/user-attachments/assets/28616400-9d77-44c2-8fd7-9a337bab6d1d)
+**Archivos de la práctica:** [abrir el documento editable `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Ensamblaje_Revoluto.FCStd?raw=1) · [3.2_Ensamblaje_Revoluto.webm](https://github.com/user-attachments/assets/28616400-9d77-44c2-8fd7-9a337bab6d1d).
 
 <div align="center">
   <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Ensamblaje_Revoluto.png?raw=1" alt="Ensamblaje de soporte, rodamiento y eje con los joints Grounded, Fixed y Revolute y el sistema de referencia local del eje visible" />
 </div>
 
-Esta práctica comprueba la estructura del ensamblaje y la orientación del eje revoluto. No representa un mecanismo de cuatro barras ni una comprobación de interferencias a lo largo de un recorrido; esas comprobaciones deben hacerse cuando el mecanismo y su movimiento estén definidos.
+Esta práctica introduce la estructura del ensamblaje y la orientación del eje revoluto. La actividad de cuatro barras completa los objetivos de movilidad e inspección del recorrido.
+
+#### Práctica guiada: mecanismo de cuatro barras
+
+El mecanismo tendrá cuatro eslabones y cuatro articulaciones revolutas. Usa estas longitudes entre centros de pivote para obtener una configuración de tipo **manivela-balancín**:
+
+| Eslabón | Distancia entre pivotes | Función |
+|---|---:|---|
+| Bastidor | 60 mm | Une los dos pivotes fijos y se fija al ensamblaje. |
+| Manivela | 20 mm | Eslabón de entrada; es el más corto. |
+| Acoplador | 50 mm | Une la manivela con el balancín. |
+| Balancín | 40 mm | Eslabón de salida; oscila alrededor del segundo pivote fijo. |
+
+Las longitudes cumplen `20 + 60 < 50 + 40`. Con el bastidor fijo y la manivela corta junto a él, la condición de Grashof predice que la entrada puede dar una vuelta completa, mientras la salida oscila. Es una previsión cinemática ideal: la geometría y las singularidades del mecanismo también afectan al movimiento.
+
+1. Crea cuatro documentos de pieza sencillos: **Bastidor**, **Manivela**, **Acoplador** y **Balancín**. En cada uno, dibuja una barra rectangular con dos agujeros en un mismo croquis y extrúyela con `Pad`. Restringe la distancia entre los centros de los agujeros a la longitud de la tabla. En el bastidor esa distancia separa los pivotes fijos. Usa el mismo diámetro para los cuatro agujeros y un espesor de ejemplo de 4 mm.
+2. Para que las barras no se superpongan en sus pivotes, distribúyelas en capas axiales: bastidor a `Z = 0 mm`, manivela y balancín a `Z = 5 mm`, y acoplador a `Z = 10 mm`. Con barras de 4 mm de espesor queda una holgura visual de 1 mm entre capas contiguas. Los ejes de los agujeros deben seguir siendo coaxiales; al crear cada joint, conserva el desfase axial de 5 mm entre las caras de las piezas. Es una simplificación para estudiar el movimiento; no incluye pasadores ni separadores.
+3. Crea un documento nuevo, cambia al banco **Assembly** y crea un ensamblaje. Inserta primero el **Bastidor**: al insertar el primer componente, FreeCAD lo fija automáticamente (`Grounded`). Comprueba que aparece un `GroundedJoint` bajo `Joints`. Si ya insertaste otras piezas, selecciónalo en el árbol o en la vista 3D y usa **Assembly → Toggle Grounded** o el botón correspondiente de la barra de herramientas (atajo `G`); no busques esta acción en el menú contextual general de la pieza.
+4. Inserta la **Manivela**, el **Acoplador** y el **Balancín**. Antes de unirlos, colócalos aproximadamente en una configuración cerrada y alinea los agujeros. Empieza con una pose que no esté completamente extendida ni plegada: al solver le resulta más fácil resolver una postura alejada de una singularidad.
+5. Crea los cuatro `Revolute Joint`, en este orden: Bastidor–Manivela, Manivela–Acoplador, Acoplador–Balancín y Balancín–Bastidor. Para cada uno, selecciona las caras cilíndricas correspondientes de los agujeros (una cara de cada componente) y pulsa **Revolute Joint**. Revisa el marcador del joint: el eje local debe coincidir con el eje de los agujeros. Ajusta el offset axial para mantener la separación entre las capas; no desplaces los centros de los pivotes en X o Y.
+6. Resuelve el ensamblaje. El mecanismo plano ideal tiene un grado de libertad: al arrastrar la manivela, el resto debe acompañar el movimiento y el lazo debe permanecer cerrado. Si el solver falla, vuelve a una pose inicial más favorable, comprueba la correspondencia de agujeros y ejes, y revisa si hay una unión duplicada o mal referenciada.
+7. En FreeCAD 1.1 o posterior, activa el ensamblaje y usa **Assembly → Create Simulation**. Añade un movimiento al `Revolute Joint` de la manivela, genera la simulación y reprodúcela. La simulación anima la cinemática del joint; no calcula cargas, esfuerzos ni contacto físico.
+8. Inspecciona al menos cuatro poses de la vuelta, además de las intermedias. Comprueba que el lazo no se abre y que las barras no se penetran fuera de las zonas previstas de los pivotes. El banco Assembly no documenta una detección continua de colisiones durante la reproducción. Para estudiar una pose dudosa, usa `Part → Boolean → Common` entre dos sólidos y revisa si el volumen común es real o corresponde a la geometría simplificada del apoyo.
+9. Guarda el ensamblaje válido. Si el solver falla, revisa las referencias y añade las juntas de una en una; no hace falta conservar una copia con juntas duplicadas para completar esta práctica.
+
+Para una estimación inicial de la movilidad de un mecanismo plano con solo articulaciones revolutas se usa `M = 3(n − 1) − 2j`. Aquí hay `n = 4` eslabones contando el bastidor y `j = 4` articulaciones, por lo que `M = 1`. Es un criterio de movilidad para el modelo plano ideal; las configuraciones singulares y las restricciones geométricas especiales requieren interpretación adicional.
+
+**Recursos de la práctica:** [abrir el ensamblaje editable de cuatro barras `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Mecanismo_Cuatro_Barras.FCStd?raw=1) · [ver el vídeo de movimiento y revisión del mecanismo](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Mecanismo_Cuatro_Barras.webm).
+
+<div align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Mecanismo_Cuatro_Barras.png?raw=1" alt="Mecanismo de cuatro barras ensamblado en FreeCAD" />
+</div>
+
+El archivo contiene el bastidor fijado y las cuatro uniones `Revolute` que forman un mecanismo de un grado de libertad. El vídeo muestra el movimiento de la manivela y la inspección de distintas poses. La captura permite identificar la geometría ensamblada; el documento `.FCStd` conserva las piezas y juntas para explorar el mecanismo en FreeCAD.
 
 #### Errores frecuentes
 
@@ -185,7 +216,7 @@ Esta práctica comprueba la estructura del ensamblaje y la orientación del eje 
 | El ensamblaje se mueve entero. | Fija un componente base o `Ground` antes de definir joints. |
 | La pieza gira alrededor de un eje desplazado. | Inspecciona el sistema local del joint y las referencias seleccionadas. |
 | Hay sobre-restricción o el solver falla. | Añade joints de uno en uno y elimina relaciones redundantes. |
-| La animación parece correcta, pero piezas chocan. | Revisa interferencias en varias poses y usa geometría de colisión adecuada. |
+| La animación parece correcta, pero puede haber piezas solapadas. | Inspecciona poses intermedias; para una pose concreta, contrasta el volumen común de los sólidos y separa el contacto previsto del choque. |
 | Se interpreta la animación como cálculo de fuerzas. | Trátala como comprobación cinemática; las fuerzas y deformaciones requieren análisis específico. |
 
 #### Resumen
@@ -203,8 +234,10 @@ Fija una base, crea relaciones de movimiento coherentes y revisa ejes, límites 
 
 | Fuente | Concepto respaldado |
 |---|---|
-| [FreeCAD: Assembly Workbench](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Assembly_Workbench.md) | Joints incluidos, componentes, solucionador y simulación añadida en FreeCAD 1.1. |
+| [FreeCAD: Assembly Workbench](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Assembly_Workbench.md), [Toggle Grounded](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Assembly_ToggleGrounded.md) y [Create Simulation](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Assembly_CreateSimulation.md) | Joints incluidos, fijación del bastidor, inserción de componentes y flujo de animación cinemática en FreeCAD 1.1. |
 | [FreeCAD: Assembly](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Assembly.md) | Workbench integrado y advertencia sobre mezclar workbenches de ensamblaje distintos. |
+| [FreeCAD: Part Common](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Part_Common.md) | Obtiene el volumen común de dos sólidos para inspeccionar una pose concreta. |
+| [On the derivation and application of mobility formulas](https://www.iri.upc.edu/people/ros/Master/2011/modul-1-derivation-mobility.pdf) | Criterio de movilidad planar y límites de su aplicación. |
 
 <a id="apartado-4-tolerancias-y-fabricacion-aditiva"></a>
 
