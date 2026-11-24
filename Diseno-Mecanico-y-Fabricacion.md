@@ -417,7 +417,7 @@ Los modelos comerciales y sus especificaciones pueden cambiar de revisión o pro
 
 ##### Obtener una envolvente aproximada desde un STEP
 
-Para el RobStride RS03 se importa el STEP disponible en [Descargas](https://github.com/IvanCS-Chenfu/Modelado-3D/tree/main/Ejercicios/3-Componentes/Descargas) y se conserva el archivo original. La envolvente es una caja alineada con los ejes globales que sirve para estimar el espacio exterior ocupado; no reemplaza las cotas de montaje ni describe la geometría de las interfaces.
+Para el RobStride RS03 se importa el STEP disponible en [Descargas](https://github.com/IvanCS-Chenfu/Modelado-3D/tree/main/Ejercicios/3-Componentes/Descargas) y se conserva el archivo original. La envolvente es una caja alineada con los ejes de la orientación actual del modelo. Sirve para estimar el espacio exterior ocupado en esa orientación, pero no reemplaza las cotas de montaje ni describe la geometría de las interfaces.
 
 En FreeCAD, selecciona el objeto STEP importado y abre la consola de Python. Ejecuta:
 
@@ -425,7 +425,7 @@ En FreeCAD, selecciona el objeto STEP importado y abre la consola de Python. Eje
 o=Gui.Selection.getSelection()[0]; b=o.Shape.BoundBox; print("X:",b.XLength,"Y:",b.YLength,"Z:",b.ZLength)
 ```
 
-La consola muestra las longitudes de la caja envolvente en X, Y y Z. Para esta importación se obtuvieron aproximadamente **98,54 × 100,20 × 56,60 mm**. Con esos valores se creó una caja de referencia y se midieron sus caras para comprobar que sus dimensiones coinciden con las de la consola. Si el componente se importa con otra orientación, las medidas pueden aparecer en otros ejes; la caja también necesita una posición adecuada para rodear la pieza, porque el comando anterior calcula dimensiones, no la coloca.
+La consola muestra las longitudes de la caja envolvente en X, Y y Z. Para esta orientación del RS03 se obtuvieron aproximadamente **98,54 × 100,20 × 56,60 mm**. Al reorientar el modelo y repetir la consulta, las longitudes pueden cambiar porque la caja se alinea con los ejes de esa orientación. Con las medidas obtenidas se crea una caja de referencia y se coloca manualmente en el centro del actuador; el comando calcula sus dimensiones, pero no crea ni centra la caja. Cada caja representa una orientación concreta, no todo el volumen que ocupa el actuador durante el movimiento del brazo.
 
 <p align="center">
   <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.png?raw=1" alt="Modelo STEP del RS03 y caja envolvente aproximada en FreeCAD" />
@@ -436,7 +436,7 @@ La consola muestra las longitudes de la caja envolvente en X, Y y Z. Para esta i
 **Archivos de práctica:** [proyecto FreeCAD con la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.FCStd?raw=1) · [STEP original del RS03](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/Descargas/RS03-20261030.stp)
 
 > [!NOTE]
-> **Pendiente — otros actuadores:** preparar envolventes CAD de los actuadores que finalmente se seleccionen y una tabla con sus fuentes, dimensiones de montaje, masa, par y condiciones térmicas verificadas. Las medidas exteriores de esta caja no confirman por sí solas el ajuste ni el montaje del motor.
+> **Pendiente — interfaces CAD:** cuando se seleccionen los actuadores, preparar sus envolventes y referencias de montaje a partir de los STEP y planos del fabricante. La caja exterior ayuda a reservar espacio, pero no confirma por sí sola el ajuste ni el patrón de fijación.
 
 #### Modularidad, cableado y mantenimiento
 
@@ -468,8 +468,8 @@ Los requisitos deben ser medibles y los componentes deben integrarse desde sus f
 
 | Fuente | Concepto respaldado |
 |---|---|
-| Fichas técnicas oficiales del actuador que se seleccione | Dimensiones, masa, prestaciones y condiciones de operación. **TODO:** añadir fuentes cuando se acuerde la selección. |
-| [FreeCAD: Spreadsheet Workbench](https://github.com/FreeCAD/FreeCAD-documentation-docusaurus/blob/Stable/docs/workbenches/spreadsheet.md) | Parametrización centralizada de dimensiones y datos relacionados. |
+| [FreeCAD: Part scripting](https://github.com/FreeCAD/FreeCAD-documentation-docusaurus/blob/Stable/docs/python-scripting/part-scripting.md) | Uso de `BoundBox` para consultar la caja que contiene una forma. |
+| [Documentación oficial de RobStride](https://github.com/RobStride/Product_Information) | Procedencia de los modelos STEP y consulta de las fichas y planos del actuador. |
 
 <a id="subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas"></a>
 
