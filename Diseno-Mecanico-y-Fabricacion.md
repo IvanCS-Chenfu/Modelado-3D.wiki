@@ -431,7 +431,7 @@ La consola muestra las longitudes de la caja envolvente en X, Y y Z. Para esta o
   <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.png?raw=1" alt="Modelo STEP del RS03 y caja envolvente aproximada en FreeCAD" />
 </p>
 
-[Ver el vídeo: obtener y comprobar las dimensiones de la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.webm)
+[5.1_Envolvente_RS03.webm](https://github.com/user-attachments/assets/92c28fb8-11f2-4c8e-8057-6b05c74d031f)
 
 **Archivos de práctica:** [proyecto FreeCAD con la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.FCStd?raw=1) · [STEP original del RS03](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/Descargas/RS03-20261030.stp)
 
