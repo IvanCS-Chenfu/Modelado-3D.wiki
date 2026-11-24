@@ -435,9 +435,6 @@ La consola muestra las longitudes de la caja envolvente en X, Y y Z. Para esta o
 
 **Archivos de práctica:** [proyecto FreeCAD con la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.FCStd?raw=1) · [STEP original del RS03](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/Descargas/RS03-20261030.stp)
 
-> [!NOTE]
-> **Pendiente — interfaces CAD:** cuando se seleccionen los actuadores, preparar sus envolventes y referencias de montaje a partir de los STEP y planos del fabricante. La caja exterior ayuda a reservar espacio, pero no confirma por sí sola el ajuste ni el patrón de fijación.
-
 #### Modularidad, cableado y mantenimiento
 
 Diseñar modularmente significa definir interfaces que permitan reemplazar un subsistema sin rediseñar todo el brazo. Para cada interfaz registra datum, patrón de tornillos, centrado, longitud de conectores, espacio de herramientas y paso de cables. La muñeca tendrá una interfaz común para montar pinza, módulo de destornillador y superficie plana. La conexión mecánica se dimensionará primero; las conexiones eléctricas o de control de una herramienta dependerán de la decisión de hardware.
