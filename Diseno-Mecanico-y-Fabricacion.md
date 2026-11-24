@@ -168,9 +168,7 @@ Un conjunto mecánico puede tener muchas piezas: rodamientos, poleas, ejes, carc
 
 El documento de práctica reúne tres componentes: un soporte fijo, un rodamiento unido al soporte y un eje con giro relativo. El árbol muestra un `Grounded Joint`, un `Fixed Joint` y un `Revolute Joint`. La captura deja visible el sistema de referencia local del joint revoluto, cuya orientación determina el eje alrededor del que puede girar el eje.
 
-**Archivos de la práctica:** [abrir el documento editable `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Ensamblaje_Revoluto.FCStd?raw=1)
-
-[3.2_Ensamblaje_Revoluto.webm](https://github.com/user-attachments/assets/9202ff1a-4399-47b4-b327-f39d38ca6986)
+**Archivos de la práctica:** [abrir el documento editable `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Ensamblaje_Revoluto.FCStd?raw=1) · [3.2_Ensamblaje_Revoluto.webm](https://github.com/user-attachments/assets/28616400-9d77-44c2-8fd7-9a337bab6d1d).
 
 <div align="center">
   <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Ensamblaje_Revoluto.png?raw=1" alt="Ensamblaje de soporte, rodamiento y eje con los joints Grounded, Fixed y Revolute y el sistema de referencia local del eje visible" />
@@ -203,9 +201,7 @@ Las longitudes cumplen `20 + 60 < 50 + 40`. Con el bastidor fijo y la manivela c
 
 Para una estimación inicial de la movilidad de un mecanismo plano con solo articulaciones revolutas se usa `M = 3(n − 1) − 2j`. Aquí hay `n = 4` eslabones contando el bastidor y `j = 4` articulaciones, por lo que `M = 1`. Es un criterio de movilidad para el modelo plano ideal; las configuraciones singulares y las restricciones geométricas especiales requieren interpretación adicional.
 
-**Recursos de la práctica:** [abrir el ensamblaje editable de cuatro barras `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Mecanismo_Cuatro_Barras.FCStd?raw=1)
-
-[3.2_Mecanismo_Cuatro_Barras.webm](https://github.com/user-attachments/assets/6a86187c-7b71-487c-a0dc-d016896d0c89)
+**Recursos de la práctica:** [abrir el ensamblaje editable de cuatro barras `.FCStd`](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/3.2_Mecanismo_Cuatro_Barras.FCStd?raw=1) · [ver el vídeo de movimiento y revisión del mecanismo](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Mecanismo_Cuatro_Barras.webm).
 
 <div align="center">
   <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/3-Componentes/3.2_Mecanismo_Cuatro_Barras.png?raw=1" alt="Mecanismo de cuatro barras ensamblado en FreeCAD" />
@@ -419,8 +415,28 @@ Estos acuerdos convierten una intención en criterios que pueden verificarse. Si
 
 Los modelos comerciales y sus especificaciones pueden cambiar de revisión o proveedor. En esta primera wiki no fijamos todavía una lista de compra, datos de precio ni una arquitectura irreversible. Los candidatos se contrastarán antes de dimensionar el prototipo y podrán modificarse con el usuario.
 
+##### Obtener una envolvente aproximada desde un STEP
+
+Para el RobStride RS03 se importa el STEP disponible en [Descargas](https://github.com/IvanCS-Chenfu/Modelado-3D/tree/main/Ejercicios/3-Componentes/Descargas) y se conserva el archivo original. La envolvente es una caja alineada con los ejes globales que sirve para estimar el espacio exterior ocupado; no reemplaza las cotas de montaje ni describe la geometría de las interfaces.
+
+En FreeCAD, selecciona el objeto STEP importado y abre la consola de Python. Ejecuta:
+
+```python
+o=Gui.Selection.getSelection()[0]; b=o.Shape.BoundBox; print("X:",b.XLength,"Y:",b.YLength,"Z:",b.ZLength)
+```
+
+La consola muestra las longitudes de la caja envolvente en X, Y y Z. Para esta importación se obtuvieron aproximadamente **98,54 × 100,20 × 56,60 mm**. Con esos valores se creó una caja de referencia y se midieron sus caras para comprobar que sus dimensiones coinciden con las de la consola. Si el componente se importa con otra orientación, las medidas pueden aparecer en otros ejes; la caja también necesita una posición adecuada para rodear la pieza, porque el comando anterior calcula dimensiones, no la coloca.
+
+<p align="center">
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.png?raw=1" alt="Modelo STEP del RS03 y caja envolvente aproximada en FreeCAD" />
+</p>
+
+[Ver el vídeo: obtener y comprobar las dimensiones de la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.webm)
+
+**Archivos de práctica:** [proyecto FreeCAD con la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.FCStd?raw=1) · [STEP original del RS03](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/Descargas/RS03-20261030.stp)
+
 > [!NOTE]
-> **TODO — Archivo y tabla:** preparar envolventes CAD de los actuadores finalmente seleccionados y una tabla con fuente, dimensiones, masa, par y condiciones térmicas verificadas; permitirá dimensionar soportes sin depender de cifras provisionales.
+> **Pendiente — otros actuadores:** preparar envolventes CAD de los actuadores que finalmente se seleccionen y una tabla con sus fuentes, dimensiones de montaje, masa, par y condiciones térmicas verificadas. Las medidas exteriores de esta caja no confirman por sí solas el ajuste ni el montaje del motor.
 
 #### Modularidad, cableado y mantenimiento
 
