@@ -294,12 +294,12 @@ o=Gui.Selection.getSelection()[0]; b=o.Shape.BoundBox; print("X:",b.XLength,"Y:"
 La consola muestra las longitudes de la caja envolvente en X, Y y Z. Para esta orientación del RS03 se obtuvieron aproximadamente **98,54 × 100,20 × 56,60 mm**. Al reorientar el modelo y repetir la consulta, las longitudes pueden cambiar porque la caja se alinea con los ejes de esa orientación. Con las medidas obtenidas se crea una caja de referencia y se coloca manualmente en el centro del actuador; el comando calcula sus dimensiones, pero no crea ni centra la caja. Cada caja representa una orientación concreta, no todo el volumen que ocupa el actuador durante el movimiento del brazo.
 
 <p align="center">
-  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/5-Criterios_Dise%C3%B1o/4.1_Envolvente_RS03.png?raw=1" alt="Modelo STEP del RS03 y caja envolvente aproximada en FreeCAD" />
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/4-Criterios_Dise%C3%B1o/4.1_Envolvente_RS03.png?raw=1" alt="Modelo STEP del RS03 y caja envolvente aproximada en FreeCAD" />
 </p>
 
 [4.1_Envolvente_RS03.webm](https://github.com/user-attachments/assets/92c28fb8-11f2-4c8e-8057-6b05c74d031f)
 
-**Archivos de práctica:** [proyecto FreeCAD con la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/5-Criterios_Dise%C3%B1o/4.1_Envolvente_RS03.FCStd?raw=1) · [STEP original del RS03](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/Descargas/RS03-20261030.stp)
+**Archivos de práctica:** [proyecto FreeCAD con la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/4-Criterios_Dise%C3%B1o/4.1_Envolvente_RS03.FCStd?raw=1) · [STEP original del RS03](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/Descargas/RS03-20261030.stp)
 
 #### Modularidad, cableado y mantenimiento
 
