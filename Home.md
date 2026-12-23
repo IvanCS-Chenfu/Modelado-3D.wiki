@@ -1,63 +1,79 @@
-# 🌍 Modelado 3D con FreeCAD y RobotCAD
+# 🌍 Modelado 3D
 
-> Aprende diseño mecánico paramétrico desde cero y aplícalo a un brazo robótico modular que puedas fabricar por impresión 3D y revisar en Gazebo.
+Este repositorio reúne materiales para diseñar piezas y robots, preparar sus geometrías para simulación y fabricación, y relacionar el modelo digital con propiedades de componentes físicos. La wiki está organizada por temas: el primero desarrolla FreeCAD y RobotCAD; los temas de Blender y propiedades físicas tienen ahora su primera versión teórica y están en revisión; el tema de perfiles QIDI sigue en planificación.
 
-Esta wiki recorre desde los primeros croquis hasta un modelo de seis articulaciones. Los ejemplos prácticos se incorporan gradualmente: ya hay recursos descargables para algunos subapartados y otros siguen pendientes.
+## 🎯 Qué encontrarás
 
-> [!IMPORTANT]
-> Los objetivos iniciales del brazo son 6 DoF, 1 m de alcance, 1 kg de carga útil y un presupuesto máximo objetivo de 900 €. Son metas pendientes de dimensionamiento y comprobación. Los actuadores del texto de partida son candidatos, no una lista de compra confirmada.
+- **FreeCAD y RobotCAD:** diseño paramétrico, ensamblajes, actuadores, links/joints y exportación para Gazebo. Hay ejercicios y archivos en desarrollo; el usuario revisa la organización actualizada.
+- **Blender:** preparación de mallas visuales y de colisión, integración URDF, comprobación en Gazebo y una propuesta de flujo MCP. La explicación está redactada; los recursos prácticos quedan en TODO para desarrollarlos después de revisar esta versión.
+- **Propiedades físicas:** trazabilidad de piezas, material, laminado, dimensiones y marcos; cálculo de masa, centro de masas e inercia por pieza y link. La primera versión distingue expresamente datos medidos de estimaciones.
+- **QIDI:** calibración prevista por material, con pruebas de primera capa, temperatura, flujo, Pressure Advance, retracción, ajuste dimensional y perfil final. La planificación sigue pendiente de revisión; aún no hay páginas de wiki.
 
-## 🎯 Qué aprenderás
+## 🧭 Explorar la wiki
 
-Aprenderás a definir croquis, construir sólidos editables, modelar formas complejas, ensamblar mecanismos y diseñar ajustes para piezas impresas. Después convertirás el conjunto mecánico en una descripción de robot con links y joints, y revisarás que pueda cargarse en Gazebo.
+### 🧩 Diseño mecánico y geometría
 
-## 🧭 Hojas disponibles
-
-| Bloque | Hoja | Qué contiene | Nivel |
+| Hoja | Qué aprenderás | Nivel | Enlace |
 |---|---|---|---|
-| 🧩 Fundamentos y modelado | [Modelado 3D con FreeCAD y RobotCAD](Modelado-3D-con-FreeCAD-y-RobotCAD) | Croquis, sólidos paramétricos, operaciones, barridos, Loft, hélices y diseño robusto. | Inicial → avanzado |
-| 🛠️ Diseño mecánico y fabricación | [Diseño mecánico y fabricación](Diseno-Mecanico-y-Fabricacion) | Componentes, ensamblajes, joints, tolerancias, impresión y criterios de integración de actuadores. | Inicial → avanzado |
-| 🤖 Integración robótica | [RobotCAD, URDF y trabajo final](RobotCAD-URDF-y-Trabajo-Final) | Links, joints robóticos, RobotCAD, URDF/Xacro, Gazebo y brazo modular de seis ejes. | Intermedio → proyecto |
+| Modelado 3D con FreeCAD y RobotCAD | Croquis, sólidos paramétricos, operaciones, barridos, Loft, hélices y diseño de piezas editables. | Inicial → avanzado | [Abrir](Modelado-3D-con-FreeCAD-y-RobotCAD) |
+| Diseño mecánico y fabricación | Componentes, ensamblajes, joints y criterios de integración de actuadores. | Inicial → avanzado | [Abrir](Diseno-Mecanico-y-Fabricacion) |
 
-## 🧠 Mapa global
+### 🎨 Mallas robóticas y simulación
+
+| Hoja | Qué aprenderás | Nivel | Enlace |
+|---|---|---|---|
+| Preparación con Blender | Organizar mallas por link, diferenciar visual y colisión, exportar, integrar URDF, revisar Gazebo y preparar una pieza. | Inicial → intermedio | [Abrir](Preparacion-de-modelos-roboticos-con-Blender) |
+| RobotCAD, URDF y proyecto final | Describir links/joints desde FreeCAD, exportar el robot y comprobarlo en Gazebo. | Intermedio → proyecto | [Abrir](RobotCAD-URDF-y-Trabajo-Final) |
+
+### ⚖️ Fabricación y propiedades físicas
+
+| Hoja | Qué aprenderás | Nivel | Enlace |
+|---|---|---|---|
+| Piezas y links para URDF | Diferenciar CAD, laminado y pieza real; plantear inventario, masa, centro de masas, tensor y transformaciones. | Intermedio | [Abrir](Propiedades-Fisicas-Piezas-y-Links-para-URDF) |
+| Cálculo y validación | Diseñar el programa, integrar propiedades en URDF y contrastar estimaciones con laminador y medidas. | Intermedio → avanzado | [Abrir](Calculo-y-validacion-de-propiedades-fisicas-URDF) |
+| Calibración por material con QIDI | Plan pendiente: PLA Basic, PLA Rapido Matte, PETG Basic y PETG-CF con un conjunto común de pruebas. | Pendiente | Sin página todavía |
+
+## 🧠 Mapa global de conocimiento
 
 ```mermaid
 flowchart LR
-    A["Croquis y sólidos"] --> B["Geometría paramétrica"]
-    B --> C["Componentes y ensamblajes"]
-    C --> D["Tolerancias e impresión"]
-    D --> E["Integración mecánica"]
-    E --> F["RobotCAD y URDF"]
-    F --> G["Brazo modular en Gazebo"]
-    click A "Modelado-3D-con-FreeCAD-y-RobotCAD#apartado-1-fundamentos-de-freecad-y-modelado-parametrico" "Ir a fundamentos"
-    click B "Modelado-3D-con-FreeCAD-y-RobotCAD#apartado-2-geometrias-complejas-y-diseno-parametrico-robusto" "Ir a geometrías"
-    click C "Diseno-Mecanico-y-Fabricacion#apartado-3-componentes-mecanicos-y-ensamblajes" "Ir a componentes y ensamblajes"
-    click D "Diseno-Mecanico-y-Fabricacion#apartado-4-tolerancias-y-fabricacion-aditiva" "Ir a tolerancias"
-    click E "Diseno-Mecanico-y-Fabricacion#apartado-5-criterios-de-diseno-e-integracion-de-actuadores" "Ir a integración mecánica"
-    click F "RobotCAD-URDF-y-Trabajo-Final#apartado-6-modelo-robotico-robotcad-y-gazebo" "Ir a RobotCAD"
-    click G "RobotCAD-URDF-y-Trabajo-Final#apartado-7-proyecto-final-brazo-robotico-de-6-dof" "Ir al trabajo final"
+    A["FreeCAD: geometría y ensamblaje"] --> B["RobotCAD: links y joints"]
+    A --> C["Blender: mallas por link"]
+    B --> C
+    B --> D["Inventario de piezas y propiedades físicas"]
+    C --> E["URDF y Gazebo"]
+    D --> E
+    F["QIDI: calibración por material<br/>plan pendiente"] -. "datos de fabricación" .-> D
+    G["Trabajo final: robot fabricado y descrito"]
+    E --> G
+    D --> G
+    click A "Modelado-3D-con-FreeCAD-y-RobotCAD" "Abrir tema FreeCAD"
+    click B "RobotCAD-URDF-y-Trabajo-Final#apartado-5-modelo-robotico-robotcad-y-gazebo" "Abrir RobotCAD"
+    click C "Preparacion-de-modelos-roboticos-con-Blender" "Abrir Blender"
+    click D "Propiedades-Fisicas-Piezas-y-Links-para-URDF" "Abrir propiedades físicas"
+    click E "Preparacion-de-modelos-roboticos-con-Blender#apartado-4-exportacion-e-integracion-en-urdf" "Abrir integración"
+    click G "RobotCAD-URDF-y-Trabajo-Final#apartado-7-proyecto-final-brazo-robotico-de-6-dof" "Abrir trabajo final FreeCAD"
 ```
 
 ## 📚 Ruta de lectura
 
-1. [Empieza por los fundamentos de FreeCAD](Modelado-3D-con-FreeCAD-y-RobotCAD#apartado-1-fundamentos-de-freecad-y-modelado-parametrico) y aprende a crear piezas paramétricas.
-2. [Continúa con el diseño mecánico](Diseno-Mecanico-y-Fabricacion#apartado-3-componentes-mecanicos-y-ensamblajes) para entender componentes y movimiento.
-3. [Estudia tolerancias y fabricación](Diseno-Mecanico-y-Fabricacion#apartado-4-tolerancias-y-fabricacion-aditiva) antes de imprimir piezas funcionales.
-4. [Convierte el diseño en un robot](RobotCAD-URDF-y-Trabajo-Final#apartado-6-modelo-robotico-robotcad-y-gazebo) y termina con el [brazo de seis DoF](RobotCAD-URDF-y-Trabajo-Final#apartado-7-proyecto-final-brazo-robotico-de-6-dof).
+1. [Modela una pieza en FreeCAD](Modelado-3D-con-FreeCAD-y-RobotCAD) y aprende a construir geometría paramétrica.
+2. [Estudia componentes y ensamblajes](Diseno-Mecanico-y-Fabricacion) y reconoce la estructura física del robot.
+3. [Prepara las mallas con Blender](Preparacion-de-modelos-roboticos-con-Blender) sin cambiar la estructura de links y joints.
+4. [Construye el inventario de propiedades](Propiedades-Fisicas-Piezas-y-Links-para-URDF) y continúa con su [cálculo e integración](Calculo-y-validacion-de-propiedades-fisicas-URDF).
+5. Revisa el robot en Gazebo y contrasta sus modelos con componentes y piezas fabricadas. El plan QIDI aportará más adelante pruebas de calibración por material.
 
-## 🧪 Recursos pendientes
+## 🧪 Prácticas y trabajo final
 
-- **TODO — Archivos FreeCAD:** preparar piezas paramétricas de práctica para croquis, operaciones, Loft, alojamientos y ensamblajes; permitirán abrir, modificar y comparar modelos. Ya están publicados los ejemplos de barrido y Loft de 2.1 y la base paramétrica de 2.2.
-- **TODO — Probetas de impresión:** preparar geometrías de agujeros, ejes y acoples, además de una hoja para anotar material, parámetros y medidas reales; servirá para fijar holguras con datos de la impresora utilizada.
-- **TODO — Imágenes y vídeos:** faltan recursos de varias secuencias de FreeCAD, joints, exportación con RobotCAD y carga en Gazebo. Barrido y Loft de 2.1 incluyen imagen y vídeo; 2.2 incluye un vídeo y una captura de su hoja de parámetros. Los vídeos pendientes los grabará el usuario.
-- **TODO — Herramientas intercambiables:** desarrollar los modelos CAD de una pinza, un módulo de destornillador y una superficie plana que compartan la interfaz de muñeca definida para el brazo.
+El tema de FreeCAD incluye recursos publicados para varios ejercicios de modelado y ensamblaje. En Blender y propiedades físicas, esta publicación es la primera versión teórica: ejemplos prácticos completos, código, figuras y vídeos aparecen como TODOs específicos en las hojas. El Trabajo Final integrador de este repositorio se concretará cuando se revisen y acepten los planes de los temas.
 
-## 🔗 Conexiones
+## 🛠️ Recursos pendientes
 
-Las wikis de ROS 2, Gazebo y Manipulator-Robot se encuentran pendientes de planificación. Esta wiki explicará los conceptos mínimos necesarios y enlazará a sus páginas cuando estén definidas y aceptadas.
+- Desarrollar los ejercicios, escenas Blender, archivos de cálculo, figuras y guiones indicados en cada subapartado de las nuevas hojas después de que se acepte su texto.
+- Revisar y aceptar la planificación del tema QIDI antes de redactar su wiki.
+- Mantener enlazados los datos reales del brazo con el inventario, los perfiles de fabricación y las propiedades exportadas a URDF.
 
 ## 🌐 Accesos
 
-- 🏠 [Wiki principal del ecosistema](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/wiki)
 - 💻 [Repositorio Modelado-3D](https://github.com/IvanCS-Chenfu/Modelado-3D)
-- 🧭 [Volver al inicio de esta wiki](Home)
+- 🌐 [Wiki principal](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/wiki)

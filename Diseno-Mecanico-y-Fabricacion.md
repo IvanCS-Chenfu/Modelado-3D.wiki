@@ -12,17 +12,11 @@
 
   - [3.2. Ensamblajes, joints e interferencias](#subapartado-3-2-ensamblajes-joints-e-interferencias)
 
-- [4. Tolerancias y fabricación aditiva](#apartado-4-tolerancias-y-fabricacion-aditiva)
+- [4. Criterios de diseño e integración de actuadores](#apartado-4-criterios-de-diseno-e-integracion-de-actuadores)
 
-  - [4.1. Proceso de impresión y preparación de piezas](#subapartado-4-1-proceso-de-impresion-y-preparacion-de-piezas)
+  - [4.1. Requisitos, componentes reales y envolventes](#subapartado-4-1-requisitos-componentes-reales-y-envolventes)
 
-  - [4.2. Tolerancias, ajustes y probetas](#subapartado-4-2-tolerancias-ajustes-y-probetas)
-
-- [5. Criterios de diseño e integración de actuadores](#apartado-5-criterios-de-diseno-e-integracion-de-actuadores)
-
-  - [5.1. Requisitos, componentes reales y envolventes](#subapartado-5-1-requisitos-componentes-reales-y-envolventes)
-
-  - [5.2. Cargas, masas, inercias y comprobaciones mecánicas](#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas)
+  - [4.2. Cargas, masas, inercias y comprobaciones mecánicas](#subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas)
 
 <a id="apartado-3-componentes-mecanicos-y-ensamblajes"></a>
 
@@ -123,8 +117,7 @@ El componente comercial fija interfaces que deben medirse en la fuente. La pieza
 
 | Contenido | Relación |
 |---|---|
-| [4.2. Tolerancias, ajustes y probetas](#subapartado-4-2-tolerancias-ajustes-y-probetas) | Define cómo seleccionar holguras y medir el ajuste impreso. |
-| [5.1. Requisitos, componentes reales y envolventes](#subapartado-5-1-requisitos-componentes-reales-y-envolventes) | Integra dimensiones verificadas de actuadores y otros componentes. |
+| [4.1. Requisitos, componentes reales y envolventes](#subapartado-4-1-requisitos-componentes-reales-y-envolventes) | Integra dimensiones verificadas de actuadores y otros componentes. |
 
 #### Bibliografía
 
@@ -227,8 +220,8 @@ Fija una base, crea relaciones de movimiento coherentes y revisa ejes, límites 
 
 | Contenido | Relación |
 |---|---|
-| [6.1. Links, joints, ejes y propiedades del modelo](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo) | Abstrae el ensamblaje como la estructura del robot. |
-| [5.2. Cargas, masas e inercias](#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas) | Añade propiedades físicas que la animación cinemática no calcula. |
+| [5.1. Links, joints, ejes y propiedades del modelo](RobotCAD-URDF-y-Trabajo-Final#subapartado-5-1-links-joints-ejes-y-propiedades-del-modelo) | Abstrae el ensamblaje como la estructura del robot. |
+| [4.2. Cargas, masas e inercias](#subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas) | Añade propiedades físicas que la animación cinemática no calcula. |
 
 #### Bibliografía
 
@@ -239,136 +232,9 @@ Fija una base, crea relaciones de movimiento coherentes y revisa ejes, límites 
 | [FreeCAD: Part Common](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Part_Common.md) | Obtiene el volumen común de dos sólidos para inspeccionar una pose concreta. |
 | [On the derivation and application of mobility formulas](https://www.iri.upc.edu/people/ros/Master/2011/modul-1-derivation-mobility.pdf) | Criterio de movilidad planar y límites de su aplicación. |
 
-<a id="apartado-4-tolerancias-y-fabricacion-aditiva"></a>
+<a id="apartado-4-criterios-de-diseno-e-integracion-de-actuadores"></a>
 
-## 4. Tolerancias y fabricación aditiva
-
-¿Por qué dos piezas que tienen la misma medida nominal no siempre encajan? El proceso, material, orientación y parámetros influyen en las dimensiones finales. Por eso las holguras funcionales se definen y comprueban con piezas fabricadas, no se copian de una cifra universal.
-
-### 🧠 Mapa del apartado
-
-```mermaid
-flowchart LR
-    A["4.1 Orientación y proceso"] --> B["Pieza fabricada"]
-    B --> C["4.2 Medición de probetas"]
-    C --> D["Ajuste documentado"]
-    click A "#subapartado-4-1-proceso-de-impresion-y-preparacion-de-piezas" "Ir a 4.1"
-    click B "#subapartado-4-1-proceso-de-impresion-y-preparacion-de-piezas" "Ir a 4.1"
-    click C "#subapartado-4-2-tolerancias-ajustes-y-probetas" "Ir a 4.2"
-    click D "#subapartado-4-2-tolerancias-ajustes-y-probetas" "Ir a 4.2"
-```
-
-<a id="subapartado-4-1-proceso-de-impresion-y-preparacion-de-piezas"></a>
-
-### 4.1. Proceso de impresión y preparación de piezas
-
-El modelo CAD describe una forma nominal. El laminador convierte esa forma en trayectorias de fabricación y la impresora deposita material según material, boquilla, capas, refrigeración y orientación. Una pieza puede ser geométricamente correcta en CAD y fallar por soportes, contracción, delaminación o por no poder montarse.
-
-#### Preparar una pieza para imprimir
-
-1. Asegúrate de que el objeto es un sólido cerrado y que no contiene caras o cuerpos accidentales.
-2. Define la función de la pieza: ¿qué caras apoyan?, ¿qué agujeros alojan fijaciones?, ¿qué dirección soportará la carga?, ¿qué superficies deben quedar accesibles?
-3. Elige una orientación que equilibre resistencia por capas, acabado funcional, necesidad de soportes y tiempo de impresión.
-4. Exporta el sólido a un formato de malla aceptado por el laminador, normalmente STL o 3MF según el flujo. Conserva el archivo paramétrico nativo como fuente editable; una malla no conserva el historial de operaciones CAD.
-5. Abre la malla en el laminador y comprueba escala, orientación, soportes, paredes, infill y vista previa de capas. No aceptes automáticamente los valores por defecto para una pieza estructural.
-6. Imprime una pieza de prueba antes de fabricar el conjunto completo. Revisa visualmente capas, deformaciones, agujeros, superficies de apoyo y dimensiones funcionales.
-7. Registra material, perfil, boquilla, altura de capa, orientación y mediciones para interpretar el resultado.
-
-La dirección de capas puede cambiar el comportamiento mecánico; la pieza no debe considerarse isotrópica sin evidencia. Las paredes delgadas, voladizos, puentes y agujeros horizontales requieren atención. El laminador puede compensar ciertas geometrías, pero la compensación depende de la impresora y del perfil usado.
-
-| Decisión | Pregunta de diseño |
-|---|---|
-| Orientación | ¿Qué caras necesitan precisión y en qué dirección actúa la carga? |
-| Soportes | ¿Puede cambiarse la forma u orientación para reducir soportes sin perjudicar la función? |
-| Paredes | ¿El espesor puede formarse con el ancho de extrusión y perímetros elegidos? |
-| Exportación | ¿La escala y la resolución de la malla conservan la geometría necesaria? |
-
-> [!NOTE]
-> **TODO — Capturas y modelo:** mostrar la orientación de una pieza estructural en el laminador y una variante rediseñada para reducir soportes; permitirá comparar anisotropía, acabado y accesibilidad.
-
-#### Errores frecuentes
-
-| Error | Cómo corregirlo |
-|---|---|
-| Exportar una cara o superficie abierta. | Comprueba que el sólido está cerrado antes de laminar. |
-| Imprimir el brazo completo antes de validar piezas. | Prueba primero uniones, alojamientos y soportes críticos en probetas. |
-| Suponer que el filamento impreso tiene las mismas propiedades en todas las direcciones. | Considera orientación y adhesión entre capas; valida con piezas de prueba. |
-| Perder la fuente paramétrica al guardar solo STL. | Conserva `.FCStd` y exporta la malla como archivo de fabricación derivado. |
-
-#### Resumen
-
-La orientación y el laminado forman parte del diseño. Conserva la fuente editable, inspecciona la vista previa de capas y fabrica probetas antes de comprometer muchas piezas.
-
-#### Contenido relacionado
-
-| Contenido | Relación |
-|---|---|
-| [4.2. Tolerancias, ajustes y probetas](#subapartado-4-2-tolerancias-ajustes-y-probetas) | Mide el efecto del proceso en dimensiones funcionales. |
-| [7.4. Impresión, montaje y validación final](RobotCAD-URDF-y-Trabajo-Final#subapartado-7-4-impresion-montaje-y-validacion-final) | Aplica el flujo al brazo y registra desviaciones. |
-
-#### Bibliografía
-
-| Fuente | Concepto respaldado |
-|---|---|
-| [Prusa: Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135) | Espesores, voladizos, orientación y holguras como decisiones de diseño para impresión. |
-| [NIST: Additive Manufacturing Part Qualification](https://www.nist.gov/programs-projects/additive-manufacturing-part-qualification) | Medición, caracterización y limitaciones de la cualificación de piezas AM. |
-
-<a id="subapartado-4-2-tolerancias-ajustes-y-probetas"></a>
-
-### 4.2. Tolerancias, ajustes y probetas
-
-Una dimensión nominal indica el tamaño previsto; una tolerancia establece el intervalo aceptable. Un ajuste describe cómo interactúan dos dimensiones, como eje y agujero. La impresión FDM/FFF no garantiza una dimensión exacta por el simple hecho de modelarla con ese valor.
-
-#### Diseñar una unión eje-agujero
-
-1. Define la función: ¿el eje debe deslizar, girar con poco juego, quedar fijo a presión o poder desmontarse?
-2. Identifica qué superficies hacen funcionar la unión y qué dimensiones son críticas.
-3. Selecciona una primera diferencia nominal entre agujero y eje basada en el proceso y la impresora disponibles. No existe un valor que valga para todas las máquinas, materiales, orientaciones y geometrías.
-4. Modela una probeta con varios pares de diámetros o anchos, marcados con su medida nominal.
-5. Imprime la probeta con la misma orientación y parámetros que tendrá la pieza final.
-6. Mide con el instrumento adecuado y registra la medida real, dirección, material y perfil de impresión.
-7. Ensambla cada pareja y clasifica el resultado: juego, transición o interferencia. Repite si cambias de material, orientación o perfil.
-8. Aplica el ajuste elegido al CAD y revisa la acumulación de tolerancias en el conjunto completo.
-
-Para un agujero nominal de 10 mm y un eje nominal de 10 mm no se puede deducir de esas dos cifras si encajarán. Hay que conocer límites dimensionales de ambas piezas y cómo el proceso produce las superficies. Las tolerancias geométricas controlan también forma, orientación y posición; son útiles cuando la función depende de coaxialidad, perpendicularidad o posición relativa, pero su especificación completa requiere consultar la norma técnica aplicable.
-
-#### Acumulación de tolerancias
-
-Cuando varias dimensiones forman una cadena, sus desviaciones pueden desplazar una interfaz final. Como primera aproximación educativa, suma los extremos desfavorables para obtener un límite conservador; los métodos estadísticos requieren conocer distribuciones y condiciones del proceso y no deben aplicarse por asumir que las desviaciones se compensan.
-
-#### Errores frecuentes
-
-| Error | Cómo corregirlo |
-|---|---|
-| Asignar la misma holgura a todos los materiales. | Imprime y mide para cada combinación relevante de máquina, material y orientación. |
-| Confundir resolución de malla con precisión dimensional. | La densidad de triángulos no corrige calibración, contracción ni deformación. |
-| Especificar una tolerancia sin indicar superficie o función. | Relaciona cada control dimensional con una interfaz y método de inspección. |
-| Ignorar la cadena de dimensiones del ensamblaje. | Revisa cotas acumuladas entre datums funcionales. |
-
-> [!NOTE]
-> **TODO — Probeta, fotos y registro:** generar una serie de agujeros/ejes con cotas nominales, imprimirla en la impresora/material elegidos y añadir fotos, medidas y criterio de selección de ajuste; permitirá derivar holguras del proceso real.
-
-#### Resumen
-
-Las tolerancias comunican límites funcionales. Para impresión 3D, una probeta propia y medidas registradas permiten elegir holguras razonables; el ajuste final depende del proceso, la pieza y la función.
-
-#### Contenido relacionado
-
-| Contenido | Relación |
-|---|---|
-| [3.1. Ejes, rodamientos, fijaciones y transmisiones](#subapartado-3-1-ejes-rodamientos-fijaciones-y-transmisiones) | Aplica ajustes a componentes mecánicos. |
-| [7.3. Estructura de seis ejes y cableado](RobotCAD-URDF-y-Trabajo-Final#subapartado-7-3-estructura-de-seis-ejes-y-cableado) | Las holguras y posiciones afectan a la muñeca modular y las articulaciones. |
-
-#### Bibliografía
-
-| Fuente | Concepto respaldado |
-|---|---|
-| [Prusa: FAQ sobre precisión de impresión](https://help.prusa3d.com/article/faq-frequently-asked-questions_1932) | La precisión depende de máquina, calibración y material; sus valores se refieren a sus equipos probados. |
-| [NIST: GD&T en fabricación aditiva](https://www.nist.gov/publications/investigating-role-geometric-dimensioning-and-tolerancing-additive-manufacturing) | Retos de tolerancias en geometrías AM y características funcionales. |
-
-<a id="apartado-5-criterios-de-diseno-e-integracion-de-actuadores"></a>
-
-## 5. Criterios de diseño e integración de actuadores
+## 4. Criterios de diseño e integración de actuadores
 
 El modelo debe reservar espacio para componentes reales y permitir montaje y mantenimiento. Antes de cerrar una carcasa, define requisitos, localiza datos de componentes y calcula si la arquitectura propuesta tiene sentido. Los objetivos actuales del brazo son preliminares.
 
@@ -376,18 +242,18 @@ El modelo debe reservar espacio para componentes reales y permitir montaje y man
 
 ```mermaid
 flowchart LR
-    A["5.1 Requisitos y fichas"] --> B["Envolventes e interfaces"]
-    B --> C["5.2 Masa y centro de gravedad"]
+    A["4.1 Requisitos y fichas"] --> B["Envolventes e interfaces"]
+    B --> C["4.2 Masa y centro de gravedad"]
     C --> D["Par, rigidez y comprobación"]
-    click A "#subapartado-5-1-requisitos-componentes-reales-y-envolventes" "Ir a 5.1"
-    click B "#subapartado-5-1-requisitos-componentes-reales-y-envolventes" "Ir a envolventes"
-    click C "#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas" "Ir a 5.2"
-    click D "#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas" "Ir a comprobaciones"
+    click A "#subapartado-4-1-requisitos-componentes-reales-y-envolventes" "Ir a 4.1"
+    click B "#subapartado-4-1-requisitos-componentes-reales-y-envolventes" "Ir a envolventes"
+    click C "#subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas" "Ir a 4.2"
+    click D "#subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas" "Ir a comprobaciones"
 ```
 
-<a id="subapartado-5-1-requisitos-componentes-reales-y-envolventes"></a>
+<a id="subapartado-4-1-requisitos-componentes-reales-y-envolventes"></a>
 
-### 5.1. Requisitos, componentes reales y envolventes
+### 4.1. Requisitos, componentes reales y envolventes
 
 El texto de partida propone un brazo de 6 DoF, 1 m de alcance, 1 kg de carga útil y presupuesto máximo de 900 €. También propone como inicio seis actuadores BLDC integrados: RS03 en el hombro, RS02 con correa 3:1 en el codo, y cuatro EduLite 05 para base y muñeca; una compensación gravitatoria para el hombro; perfiles de aluminio y piezas impresas. Estos datos se registran como objetivos y candidatos recibidos, no como especificaciones comprobadas.
 
@@ -428,12 +294,12 @@ o=Gui.Selection.getSelection()[0]; b=o.Shape.BoundBox; print("X:",b.XLength,"Y:"
 La consola muestra las longitudes de la caja envolvente en X, Y y Z. Para esta orientación del RS03 se obtuvieron aproximadamente **98,54 × 100,20 × 56,60 mm**. Al reorientar el modelo y repetir la consulta, las longitudes pueden cambiar porque la caja se alinea con los ejes de esa orientación. Con las medidas obtenidas se crea una caja de referencia y se coloca manualmente en el centro del actuador; el comando calcula sus dimensiones, pero no crea ni centra la caja. Cada caja representa una orientación concreta, no todo el volumen que ocupa el actuador durante el movimiento del brazo.
 
 <p align="center">
-  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.png?raw=1" alt="Modelo STEP del RS03 y caja envolvente aproximada en FreeCAD" />
+  <img src="https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Figuras/5-Criterios_Dise%C3%B1o/4.1_Envolvente_RS03.png?raw=1" alt="Modelo STEP del RS03 y caja envolvente aproximada en FreeCAD" />
 </p>
 
-[5.1_Envolvente_RS03.webm](https://github.com/user-attachments/assets/92c28fb8-11f2-4c8e-8057-6b05c74d031f)
+[4.1_Envolvente_RS03.webm](https://github.com/user-attachments/assets/92c28fb8-11f2-4c8e-8057-6b05c74d031f)
 
-**Archivos de práctica:** [proyecto FreeCAD con la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/5-Criterios_Dise%C3%B1o/5.1_Envolvente_RS03.FCStd?raw=1) · [STEP original del RS03](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/Descargas/RS03-20261030.stp)
+**Archivos de práctica:** [proyecto FreeCAD con la envolvente](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/5-Criterios_Dise%C3%B1o/4.1_Envolvente_RS03.FCStd?raw=1) · [STEP original del RS03](https://github.com/IvanCS-Chenfu/Modelado-3D/blob/main/Ejercicios/3-Componentes/Descargas/RS03-20261030.stp)
 
 #### Modularidad, cableado y mantenimiento
 
@@ -458,7 +324,7 @@ Los requisitos deben ser medibles y los componentes deben integrarse desde sus f
 
 | Contenido | Relación |
 |---|---|
-| [5.2. Cargas, masas, inercias y comprobaciones mecánicas](#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas) | Comprueba fuerzas y pares a partir de masas y geometría. |
+| [4.2. Cargas, masas, inercias y comprobaciones mecánicas](#subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas) | Comprueba fuerzas y pares a partir de masas y geometría. |
 | [7.1. Requisitos y arquitectura del brazo](RobotCAD-URDF-y-Trabajo-Final#subapartado-7-1-requisitos-y-arquitectura-del-brazo) | Convierte los objetivos iniciales en un plan dimensionable. |
 
 #### Bibliografía
@@ -468,9 +334,9 @@ Los requisitos deben ser medibles y los componentes deben integrarse desde sus f
 | [FreeCAD: Part scripting](https://github.com/FreeCAD/FreeCAD-documentation-docusaurus/blob/Stable/docs/python-scripting/part-scripting.md) | Uso de `BoundBox` para consultar la caja que contiene una forma. |
 | [Documentación oficial de RobStride](https://github.com/RobStride/Product_Information) | Procedencia de los modelos STEP y consulta de las fichas y planos del actuador. |
 
-<a id="subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas"></a>
+<a id="subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas"></a>
 
-### 5.2. Cargas, masas, inercias y comprobaciones mecánicas
+### 4.2. Cargas, masas, inercias y comprobaciones mecánicas
 
 La masa de cada eslabón y su distancia a una articulación influyen en el par gravitatorio. Una primera estimación estática permite detectar órdenes de magnitud, pero no basta para elegir un motor: también importan aceleración, fricción, eficiencia, flexión, temperatura y condiciones de control.
 
@@ -527,7 +393,7 @@ La distribución de masa y la postura determinan el esfuerzo gravitatorio. Las e
 
 | Contenido | Relación |
 |---|---|
-| [6.1. Links, joints, ejes y propiedades del modelo](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo) | El URDF requiere masa e inercia para los links. |
+| [5.1. Links, joints, ejes y propiedades del modelo](RobotCAD-URDF-y-Trabajo-Final#subapartado-5-1-links-joints-ejes-y-propiedades-del-modelo) | El URDF requiere masa e inercia para los links. |
 | [7.2. Actuador y articulación de referencia](RobotCAD-URDF-y-Trabajo-Final#subapartado-7-2-actuador-y-articulacion-de-referencia) | Integra el cálculo en una articulación real del diseño. |
 
 #### Bibliografía

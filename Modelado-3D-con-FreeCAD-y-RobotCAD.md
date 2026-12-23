@@ -39,25 +39,25 @@ En las secuencias siguientes, las medidas se usan para aprender el flujo. No son
 
   - [3.2. Ensamblajes, joints e interferencias](Diseno-Mecanico-y-Fabricacion#subapartado-3-2-ensamblajes-joints-e-interferencias)
 
-- [4. Tolerancias y fabricación aditiva](Diseno-Mecanico-y-Fabricacion#apartado-4-tolerancias-y-fabricacion-aditiva)
+- [4. Criterios de diseño e integración de actuadores](Diseno-Mecanico-y-Fabricacion#apartado-4-criterios-de-diseno-e-integracion-de-actuadores)
 
-  - [4.1. Proceso de impresión y preparación de piezas](Diseno-Mecanico-y-Fabricacion#subapartado-4-1-proceso-de-impresion-y-preparacion-de-piezas)
+  - [4.1. Requisitos, componentes reales y envolventes](Diseno-Mecanico-y-Fabricacion#subapartado-4-1-requisitos-componentes-reales-y-envolventes)
 
-  - [4.2. Tolerancias, ajustes y probetas](Diseno-Mecanico-y-Fabricacion#subapartado-4-2-tolerancias-ajustes-y-probetas)
+  - [4.2. Cargas, masas, inercias y comprobaciones mecánicas](Diseno-Mecanico-y-Fabricacion#subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas)
 
-- [5. Criterios de diseño e integración de actuadores](Diseno-Mecanico-y-Fabricacion#apartado-5-criterios-de-diseno-e-integracion-de-actuadores)
+- [5. Modelo robótico, RobotCAD y Gazebo](RobotCAD-URDF-y-Trabajo-Final#apartado-5-modelo-robotico-robotcad-y-gazebo)
 
-  - [5.1. Requisitos, componentes reales y envolventes](Diseno-Mecanico-y-Fabricacion#subapartado-5-1-requisitos-componentes-reales-y-envolventes)
+  - [5.1. Links, joints, ejes y propiedades del modelo](RobotCAD-URDF-y-Trabajo-Final#subapartado-5-1-links-joints-ejes-y-propiedades-del-modelo)
 
-  - [5.2. Cargas, masas, inercias y comprobaciones mecánicas](Diseno-Mecanico-y-Fabricacion#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas)
+  - [5.2. RobotCAD y exportación a URDF/Xacro](RobotCAD-URDF-y-Trabajo-Final#subapartado-5-2-robotcad-y-exportacion-a-urdfxacro)
 
-- [6. Modelo robótico, RobotCAD y Gazebo](RobotCAD-URDF-y-Trabajo-Final#apartado-6-modelo-robotico-robotcad-y-gazebo)
+  - [5.3. Comprobación del modelo en Gazebo](RobotCAD-URDF-y-Trabajo-Final#subapartado-5-3-comprobacion-del-modelo-en-gazebo)
 
-  - [6.1. Links, joints, ejes y propiedades del modelo](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo)
+- [6. Integración de Codex con FreeCAD mediante MCP](RobotCAD-URDF-y-Trabajo-Final#apartado-6-integracion-de-codex-con-freecad-mediante-mcp)
 
-  - [6.2. RobotCAD y exportación a URDF/Xacro](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-2-robotcad-y-exportacion-a-urdfxacro)
+  - [6.1. Instalación y configuración del MCP](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-1-instalacion-y-configuracion-del-mcp)
 
-  - [6.3. Comprobación del modelo en Gazebo](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-3-comprobacion-del-modelo-en-gazebo)
+  - [6.2. Inspección, modificación y verificación de un modelo](RobotCAD-URDF-y-Trabajo-Final#subapartado-6-2-inspeccion-modificacion-y-verificacion-de-un-modelo)
 
 - [7. Proyecto final: brazo robótico de 6 DoF](RobotCAD-URDF-y-Trabajo-Final#apartado-7-proyecto-final-brazo-robotico-de-6-dof)
 
@@ -90,7 +90,7 @@ flowchart LR
     click E "#subapartado-2-2-parametros-expresiones-y-familias-de-piezas" "Ir a 2.2"
     click F "Diseno-Mecanico-y-Fabricacion#apartado-3-componentes-mecanicos-y-ensamblajes" "Ir a diseño mecánico"
     click G "Diseno-Mecanico-y-Fabricacion#subapartado-3-2-ensamblajes-joints-e-interferencias" "Ir a ensamblajes"
-    click H "RobotCAD-URDF-y-Trabajo-Final#apartado-6-modelo-robotico-robotcad-y-gazebo" "Ir a robótica"
+    click H "RobotCAD-URDF-y-Trabajo-Final#apartado-5-modelo-robotico-robotcad-y-gazebo" "Ir a robótica"
 ```
 
 <a id="apartado-1-fundamentos-de-freecad-y-modelado-parametrico"></a>
@@ -306,7 +306,7 @@ Una pieza editable combina croquis bien restringidos con operaciones que constru
 | Contenido | Relación |
 |---|---|
 | [3.1. Ejes, rodamientos, fijaciones y transmisiones](Diseno-Mecanico-y-Fabricacion#subapartado-3-1-ejes-rodamientos-fijaciones-y-transmisiones) | Aplica operaciones a interfaces funcionales. |
-| [4.2. Tolerancias, ajustes y probetas](Diseno-Mecanico-y-Fabricacion#subapartado-4-2-tolerancias-ajustes-y-probetas) | Ayuda a decidir dimensiones de agujeros y ejes para fabricación. |
+| Tema QIDI: calibración por material | Sus pruebas dimensionales permitirán elegir ajustes de agujeros y ejes para piezas impresas. |
 
 #### Bibliografía
 
@@ -414,7 +414,7 @@ Sweep controla una sección que recorre una trayectoria; Loft controla cómo cam
 | Contenido | Relación |
 |---|---|
 | [1.3. Operaciones básicas y árbol de diseño](#subapartado-1-3-operaciones-basicas-y-arbol-de-diseno) | Aporta el flujo de croquis y operaciones paramétricas. |
-| [5.1. Requisitos y envolventes de componentes](Diseno-Mecanico-y-Fabricacion#subapartado-5-1-requisitos-componentes-reales-y-envolventes) | Los barridos ayudan a reservar pasos de cables y conductos. |
+| [4.1. Requisitos y envolventes de componentes](Diseno-Mecanico-y-Fabricacion#subapartado-4-1-requisitos-componentes-reales-y-envolventes) | Los barridos ayudan a reservar pasos de cables y conductos. |
 
 #### Bibliografía
 
@@ -478,7 +478,7 @@ Las hojas y expresiones centralizan parámetros y aceleran variantes. La robuste
 | Contenido | Relación |
 |---|---|
 | [1.2. Croquis y restricciones geométricas](#subapartado-1-2-croquis-y-restricciones-geometricas) | Las expresiones controlan cotas de croquis. |
-| [5.1. Requisitos y envolventes de componentes](Diseno-Mecanico-y-Fabricacion#subapartado-5-1-requisitos-componentes-reales-y-envolventes) | Las dimensiones de componentes comerciales pueden ser parámetros maestros. |
+| [4.1. Requisitos y envolventes de componentes](Diseno-Mecanico-y-Fabricacion#subapartado-4-1-requisitos-componentes-reales-y-envolventes) | Las dimensiones de componentes comerciales pueden ser parámetros maestros. |
 
 #### Bibliografía
 
@@ -489,6 +489,6 @@ Las hojas y expresiones centralizan parámetros y aceleran variantes. La robuste
 
 ## ➡️ Continuar
 
-- [Diseño mecánico y fabricación](Diseno-Mecanico-y-Fabricacion) — componentes, joints, tolerancias e integración de actuadores.
+- [Diseño mecánico y fabricación](Diseno-Mecanico-y-Fabricacion) — componentes, joints, integración de actuadores. La preparación y calibración de impresión, incluidas las tolerancias medidas por material, se tratarán en el tema QIDI cuando su planificación y wiki se desarrollen.
 - [RobotCAD, URDF y trabajo final](RobotCAD-URDF-y-Trabajo-Final) — descripción del robot y proyecto de seis ejes.
 - [Volver al inicio de esta wiki](Home)

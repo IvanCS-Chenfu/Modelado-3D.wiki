@@ -1,18 +1,24 @@
-# 🤖 RobotCAD, URDF y trabajo final
+# 🤖 RobotCAD, URDF, MCP y trabajo final
 
-> Esta hoja convierte el conjunto mecánico en una descripción robótica y reúne el proyecto final. Continúa desde [Diseño mecánico y fabricación](Diseno-Mecanico-y-Fabricacion).
+> Esta hoja convierte el conjunto mecánico en una descripción robótica, explica una integración MCP con FreeCAD y reúne el proyecto final. Continúa desde [Diseño mecánico y fabricación](Diseno-Mecanico-y-Fabricacion).
 
 ⬅️ [Hoja anterior: diseño mecánico y fabricación](Diseno-Mecanico-y-Fabricacion)
 
 ## 📑 Índice de esta hoja
 
-- [6. Modelo robótico, RobotCAD y Gazebo](#apartado-6-modelo-robotico-robotcad-y-gazebo)
+- [5. Modelo robótico, RobotCAD y Gazebo](#apartado-5-modelo-robotico-robotcad-y-gazebo)
 
-  - [6.1. Links, joints, ejes y propiedades del modelo](#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo)
+  - [5.1. Links, joints, ejes y propiedades del modelo](#subapartado-5-1-links-joints-ejes-y-propiedades-del-modelo)
 
-  - [6.2. RobotCAD y exportación a URDF/Xacro](#subapartado-6-2-robotcad-y-exportacion-a-urdfxacro)
+  - [5.2. RobotCAD y exportación a URDF/Xacro](#subapartado-5-2-robotcad-y-exportacion-a-urdfxacro)
 
-  - [6.3. Comprobación del modelo en Gazebo](#subapartado-6-3-comprobacion-del-modelo-en-gazebo)
+  - [5.3. Comprobación del modelo en Gazebo](#subapartado-5-3-comprobacion-del-modelo-en-gazebo)
+
+- [6. Integración de Codex con FreeCAD mediante MCP](#apartado-6-integracion-de-codex-con-freecad-mediante-mcp)
+
+  - [6.1. Instalación y configuración del MCP](#subapartado-6-1-instalacion-y-configuracion-del-mcp)
+
+  - [6.2. Inspección, modificación y verificación de un modelo](#subapartado-6-2-inspeccion-modificacion-y-verificacion-de-un-modelo)
 
 - [7. Proyecto final: brazo robótico de 6 DoF](#apartado-7-proyecto-final-brazo-robotico-de-6-dof)
 
@@ -26,9 +32,9 @@
 
 - [Trabajo Final](#trabajo-final)
 
-<a id="apartado-6-modelo-robotico-robotcad-y-gazebo"></a>
+<a id="apartado-5-modelo-robotico-robotcad-y-gazebo"></a>
 
-## 6. Modelo robótico, RobotCAD y Gazebo
+## 5. Modelo robótico, RobotCAD y Gazebo
 
 El conjunto CAD puede contener muchos componentes de ingeniería, pero el modelo robótico necesita describir cuerpos rígidos, conexiones móviles, geometría visible, colisiones y propiedades físicas. Esta abstracción permite inspeccionar la cinemática y cargar el robot en herramientas ROS/Gazebo.
 
@@ -36,20 +42,20 @@ El conjunto CAD puede contener muchos componentes de ingeniería, pero el modelo
 
 ```mermaid
 flowchart LR
-    A["6.1 Links, joints y frames"] --> B["6.2 Estructura RobotCAD"]
+    A["5.1 Links, joints y frames"] --> B["5.2 Estructura RobotCAD"]
     B --> C["URDF/Xacro y mallas"]
-    C --> D["6.3 Carga en Gazebo"]
+    C --> D["5.3 Carga en Gazebo"]
     D --> E["Inspección y corrección"]
-    click A "#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo" "Ir a 6.1"
-    click B "#subapartado-6-2-robotcad-y-exportacion-a-urdfxacro" "Ir a 6.2"
-    click C "#subapartado-6-2-robotcad-y-exportacion-a-urdfxacro" "Ir a exportación"
-    click D "#subapartado-6-3-comprobacion-del-modelo-en-gazebo" "Ir a 6.3"
-    click E "#subapartado-6-3-comprobacion-del-modelo-en-gazebo" "Ir a validación"
+    click A "#subapartado-5-1-links-joints-ejes-y-propiedades-del-modelo" "Ir a 5.1"
+    click B "#subapartado-5-2-robotcad-y-exportacion-a-urdfxacro" "Ir a 5.2"
+    click C "#subapartado-5-2-robotcad-y-exportacion-a-urdfxacro" "Ir a exportación"
+    click D "#subapartado-5-3-comprobacion-del-modelo-en-gazebo" "Ir a 5.3"
+    click E "#subapartado-5-3-comprobacion-del-modelo-en-gazebo" "Ir a validación"
 ```
 
-<a id="subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo"></a>
+<a id="subapartado-5-1-links-joints-ejes-y-propiedades-del-modelo"></a>
 
-### 6.1. Links, joints, ejes y propiedades del modelo
+### 5.1. Links, joints, ejes y propiedades del modelo
 
 URDF representa el robot como una estructura conectada: cada `link` es un cuerpo rígido y cada `joint` describe la relación entre un cuerpo padre y uno hijo. El modelo básico tiene forma de árbol con un link raíz. El ensamblaje detallado de FreeCAD se puede simplificar al abstraer las piezas que no necesitan aparecer como movimientos independientes.
 
@@ -103,7 +109,7 @@ La cadena de links y joints define la cinemática; visual, colisión e inercia c
 | Contenido | Relación |
 |---|---|
 | [3.2. Ensamblajes, joints e interferencias](Diseno-Mecanico-y-Fabricacion#subapartado-3-2-ensamblajes-joints-e-interferencias) | Compara joints mecánicos de Assembly con la abstracción robótica. |
-| [5.2. Cargas, masas, inercias y comprobaciones](Diseno-Mecanico-y-Fabricacion#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas) | Aporta datos para las propiedades físicas de cada link. |
+| [4.2. Cargas, masas, inercias y comprobaciones](Diseno-Mecanico-y-Fabricacion#subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas) | Aporta datos para las propiedades físicas de cada link. |
 
 #### Bibliografía
 
@@ -113,9 +119,9 @@ La cadena de links y joints define la cinemática; visual, colisión e inercia c
 | [ROS 2: building a movable robot model](https://docs.ros.org/en/rolling/Tutorials/Intermediate/URDF/Building-a-Movable-Robot-Model-with-URDF.html) | Tipos de joints, ejes y límites de movimiento. |
 | [ROS REP-103](https://www.ros.org/reps/rep-0103.html) | Unidades estándar y convenciones de coordenadas de ROS. |
 
-<a id="subapartado-6-2-robotcad-y-exportacion-a-urdfxacro"></a>
+<a id="subapartado-5-2-robotcad-y-exportacion-a-urdfxacro"></a>
 
-### 6.2. RobotCAD y exportación a URDF/Xacro
+### 5.2. RobotCAD y exportación a URDF/Xacro
 
 RobotCAD es un workbench para definir una estructura de robot en FreeCAD y generar paquetes de descripción, incluidos URDF/Xacro y mallas según las funciones de la versión. La herramienta cambia y sus requisitos dependen de la rama y distribución instalada; por eso el procedimiento de instalación se confirmará cuando se conozca el entorno del curso.
 
@@ -157,8 +163,8 @@ RobotCAD conecta el ensamblaje de FreeCAD con una estructura robótica exportabl
 
 | Contenido | Relación |
 |---|---|
-| [6.1. Links, joints, ejes y propiedades del modelo](#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo) | Define qué estructura y datos hay que exportar. |
-| [6.3. Comprobación del modelo en Gazebo](#subapartado-6-3-comprobacion-del-modelo-en-gazebo) | Verifica el paquete resultante. |
+| [5.1. Links, joints, ejes y propiedades del modelo](#subapartado-5-1-links-joints-ejes-y-propiedades-del-modelo) | Define qué estructura y datos hay que exportar. |
+| [5.3. Comprobación del modelo en Gazebo](#subapartado-5-3-comprobacion-del-modelo-en-gazebo) | Verifica el paquete resultante. |
 
 #### Bibliografía
 
@@ -167,9 +173,9 @@ RobotCAD conecta el ensamblaje de FreeCAD con una estructura robótica exportabl
 | [RobotCAD: repositorio y documentación del proyecto](https://github.com/FreeCADNexus/freecad.robotcad) | Funciones, formatos de salida e indicaciones de instalación publicadas por el proyecto. |
 | [ROS 2: Using Xacro to clean up a URDF file](https://docs.ros.org/en/rolling/Tutorials/Intermediate/URDF/Using-Xacro-to-Clean-Up-a-URDF-File.html) | Macros, propiedades y expansión Xacro. |
 
-<a id="subapartado-6-3-comprobacion-del-modelo-en-gazebo"></a>
+<a id="subapartado-5-3-comprobacion-del-modelo-en-gazebo"></a>
 
-### 6.3. Comprobación del modelo en Gazebo
+### 5.3. Comprobación del modelo en Gazebo
 
 La comprobación inicial busca errores de descripción: recursos ausentes, escala, posición de marcos, articulaciones, límites y colisiones. Que el modelo se vea no demuestra que la dinámica represente fielmente el prototipo ni que sea seguro.
 
@@ -207,7 +213,7 @@ Carga, escala, frames, joints, colisiones y propiedades físicas deben comprobar
 
 | Contenido | Relación |
 |---|---|
-| [6.2. RobotCAD y exportación a URDF/Xacro](#subapartado-6-2-robotcad-y-exportacion-a-urdfxacro) | Corrige la fuente de los recursos y la estructura del robot. |
+| [5.2. RobotCAD y exportación a URDF/Xacro](#subapartado-5-2-robotcad-y-exportacion-a-urdfxacro) | Corrige la fuente de los recursos y la estructura del robot. |
 | [Trabajo Final](#trabajo-final) | Usa estas comprobaciones para validar el entregable. |
 
 #### Bibliografía
@@ -217,6 +223,93 @@ Carga, escala, frames, joints, colisiones y propiedades físicas deben comprobar
 | [Gazebo Sim: Spawn URDF](https://gazebosim.org/docs/latest/spawn_urdf/) | Flujo actual para cargar un modelo URDF en Gazebo Sim. |
 | [Gazebo: URDF in Gazebo](https://get.gazebosim.org/tutorials?cat=connect_ros&tut=ros_urdf) | Importancia de separar visuales y colisiones y simplificar mallas de colisión. |
 | [Gazebo: project assets and resource paths](https://gazebosim.org/docs/latest/ros_gz_project_template_guide/) | Organización y localización de mallas y recursos de simulación. |
+
+<a id="apartado-6-integracion-de-codex-con-freecad-mediante-mcp"></a>
+
+## 6. Integración de Codex con FreeCAD mediante MCP
+
+El Model Context Protocol (MCP) define una forma común para que una aplicación host se comunique con servidores que exponen herramientas, recursos o plantillas. En este curso, Codex sería el host y un servidor compatible actuaría como puente hacia FreeCAD. MCP estandariza el intercambio; no garantiza que exista un servidor para cada versión de FreeCAD ni que una herramienta pueda editar cualquier modelo correctamente.
+
+El flujo que se desarrollará es: elegir un servidor compatible, inspeccionar las herramientas que expone, limitar su acceso a una escena de práctica y comprobar cada cambio en FreeCAD. La selección de servidor y las versiones se fijarán después de probarlas en el entorno acordado.
+
+### 🧠 Mapa del apartado
+
+```mermaid
+flowchart LR
+    A["6.1 Configurar conexión"] --> B["Descubrir capacidades MCP"]
+    B --> C["6.2 Encargar una operación acotada"]
+    C --> D["Revisar el documento en FreeCAD"]
+    D --> E["Conservar o descartar el cambio"]
+    click A "#subapartado-6-1-instalacion-y-configuracion-del-mcp" "Ir a 6.1"
+    click C "#subapartado-6-2-inspeccion-modificacion-y-verificacion-de-un-modelo" "Ir a 6.2"
+    click D "#subapartado-6-2-inspeccion-modificacion-y-verificacion-de-un-modelo" "Ir a la verificación"
+```
+
+<a id="subapartado-6-1-instalacion-y-configuracion-del-mcp"></a>
+
+### 6.1. Instalación y configuración del MCP
+
+En MCP intervienen un host, un cliente que mantiene la conexión y un servidor que anuncia capacidades. Según la integración, el servidor puede exponer herramientas que ejecutan operaciones, recursos que aportan datos o prompts reutilizables. Codex admite conexiones MCP mediante distintas modalidades; la configuración concreta y las opciones disponibles dependen del cliente y del servidor elegido.
+
+Antes de conectar FreeCAD, se comprobarán las versiones, el método de transporte, las capacidades anunciadas y el alcance de acceso. Una conexión no implica que el servidor entienda todas las operaciones de FreeCAD. Las herramientas de lectura y las que modifican o guardan documentos deben identificarse por separado; se usará una copia de práctica y se conservará una forma de revisar o descartar los cambios.
+
+> [!NOTE]
+> **TODO — Guía versionada:** seleccionar y probar un servidor MCP que opere con FreeCAD; documentar versiones de Codex, FreeCAD y servidor, instalación, configuración, permisos, herramientas expuestas, diagnóstico y una verificación de conexión que pueda repetirse.
+
+#### Resumen
+
+MCP define el canal y las capacidades que un servidor ofrece; el servidor concreto determina qué operaciones de FreeCAD están disponibles. La integración debe probarse con las versiones y permisos documentados.
+
+#### Contenido relacionado
+
+| Contenido | Relación |
+|---|---|
+| [1.1. Entorno, documentos, cuerpos y referencias](Modelado-3D-con-FreeCAD-y-RobotCAD#subapartado-1-1-entorno-documentos-cuerpos-y-referencias) | Identifica el documento y el árbol que se inspeccionarán. |
+| [6.2. Inspección, modificación y verificación de un modelo](#subapartado-6-2-inspeccion-modificacion-y-verificacion-de-un-modelo) | Aplica la conexión a una tarea CAD y revisa el resultado. |
+
+#### Bibliografía
+
+| Fuente | Concepto respaldado |
+|---|---|
+| [Codex: Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp) | Clientes Codex compatibles, configuración MCP y diferencias entre transportes y superficies. |
+| [MCP: arquitectura](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) | Roles host/cliente/servidor, transporte y capacidades de herramientas, recursos y prompts. |
+
+<a id="subapartado-6-2-inspeccion-modificacion-y-verificacion-de-un-modelo"></a>
+
+### 6.2. Inspección, modificación y verificación de un modelo
+
+La tarea debe describir un resultado comprobable: por ejemplo, consultar objetos y propiedades, cambiar una dimensión acordada o añadir una operación simple. Codex puede usar las herramientas que el servidor exponga, pero la respuesta del agente no demuestra por sí misma que el sólido sea válido ni que el árbol paramétrico conserve la intención de diseño.
+
+El ciclo de trabajo será:
+
+1. Abrir una copia del documento de práctica y registrar su estado inicial.
+2. Pedir una inspección o modificación limitada y concreta.
+3. Revisar qué herramienta se llamó y qué objetos o propiedades cambiaron.
+4. Recalcular y comprobar árbol, dimensiones, geometría y vista en FreeCAD.
+5. Guardar una nueva copia solo si el resultado cumple los criterios; en caso contrario, revertir o volver a la copia inicial.
+
+> [!NOTE]
+> **TODO — Ejemplo integrado:** usar una pieza paramétrica pequeña, pedir a Codex una modificación de dimensión acordada y comparar el árbol y las medidas antes/después en FreeCAD. El vídeo mostrará la llamada MCP y la revisión manual del resultado.
+
+#### Errores frecuentes
+
+| Error | Criterio de corrección |
+|---|---|
+| Confundir conexión con compatibilidad total. | Revisar las herramientas publicadas y probar la operación concreta. |
+| Aceptar el cambio solo porque Codex lo describe como correcto. | Comprobar recomputación, árbol, dimensiones y geometría en FreeCAD. |
+| Trabajar sobre el único archivo original. | Usar una copia de práctica y conservar el estado inicial. |
+| Exponer más acceso del necesario. | Limitar el servidor a las acciones y archivos requeridos y revisar sus permisos. |
+
+#### Resumen
+
+Codex puede ayudar a inspeccionar y cambiar un documento mediante MCP cuando el servidor elegido expone esas capacidades. El resultado se valida en FreeCAD antes de conservarlo.
+
+#### Fuentes
+
+| Fuente | Concepto respaldado |
+|---|---|
+| [Codex: Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp) | Inspección de servidores y capacidades MCP configuradas para Codex. |
+| [MCP: herramientas](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | Herramientas como operaciones invocables y necesidad de definir cómo se controlan. |
 
 <a id="apartado-7-proyecto-final-brazo-robotico-de-6-dof"></a>
 
@@ -288,8 +381,8 @@ Un requisito útil define qué medir y bajo qué condición. La arquitectura con
 
 | Contenido | Relación |
 |---|---|
-| [5.1. Requisitos e integración de actuadores](Diseno-Mecanico-y-Fabricacion#subapartado-5-1-requisitos-componentes-reales-y-envolventes) | Define selección y envolventes. |
-| [5.2. Cargas y comprobaciones](Diseno-Mecanico-y-Fabricacion#subapartado-5-2-cargas-masas-inercias-y-comprobaciones-mecanicas) | Comprueba el dimensionamiento. |
+| [4.1. Requisitos e integración de actuadores](Diseno-Mecanico-y-Fabricacion#subapartado-4-1-requisitos-componentes-reales-y-envolventes) | Define selección y envolventes. |
+| [4.2. Cargas y comprobaciones](Diseno-Mecanico-y-Fabricacion#subapartado-4-2-cargas-masas-inercias-y-comprobaciones-mecanicas) | Comprueba el dimensionamiento. |
 
 #### Bibliografía
 
@@ -391,8 +484,8 @@ La modularidad requiere interfaces controladas, acceso y revisión de masas. Cad
 
 | Contenido | Relación |
 |---|---|
-| [4.2. Tolerancias y probetas](Diseno-Mecanico-y-Fabricacion#subapartado-4-2-tolerancias-ajustes-y-probetas) | Calibra el acople común mediante piezas fabricadas. |
-| [6.1. Links, joints y propiedades](#subapartado-6-1-links-joints-ejes-y-propiedades-del-modelo) | Representa muñeca y herramienta en la descripción del robot. |
+| Tema QIDI: calibración por material | Aporta las pruebas de ajuste dimensional que se apliquen a las piezas impresas del brazo. |
+| [5.1. Links, joints y propiedades](#subapartado-5-1-links-joints-ejes-y-propiedades-del-modelo) | Representa muñeca y herramienta en la descripción del robot. |
 
 #### Bibliografía
 
@@ -452,8 +545,8 @@ El cierre del proyecto requiere trazabilidad entre diseño, fabricación y simul
 
 | Contenido | Relación |
 |---|---|
-| [4.1. Preparación de piezas para imprimir](Diseno-Mecanico-y-Fabricacion#subapartado-4-1-proceso-de-impresion-y-preparacion-de-piezas) | Define orientación y fabricación. |
-| [6.3. Comprobación en Gazebo](#subapartado-6-3-comprobacion-del-modelo-en-gazebo) | Explica la revisión de la descripción robótica. |
+| Tema QIDI: preparación y calibración por material | Aporta criterios de impresión y mediciones de ajustes, una vez aceptada y desarrollada esa wiki. |
+| [5.3. Comprobación en Gazebo](#subapartado-5-3-comprobacion-del-modelo-en-gazebo) | Explica la revisión de la descripción robótica. |
 
 #### Bibliografía
 
@@ -474,7 +567,7 @@ El trabajo final integra modelado paramétrico, componentes comerciales, joints,
 
 | Campo | Información |
 |---|---|
-| Requisitos previos | [Modelado paramétrico](Modelado-3D-con-FreeCAD-y-RobotCAD), [fabricación](Diseno-Mecanico-y-Fabricacion#apartado-4-tolerancias-y-fabricacion-aditiva), [ensamblajes](Diseno-Mecanico-y-Fabricacion#apartado-3-componentes-mecanicos-y-ensamblajes) y [modelo robótico](#apartado-6-modelo-robotico-robotcad-y-gazebo). |
+| Requisitos previos | [Modelado paramétrico](Modelado-3D-con-FreeCAD-y-RobotCAD), [componentes y ensamblajes](Diseno-Mecanico-y-Fabricacion#apartado-3-componentes-mecanicos-y-ensamblajes), calibración por material en el tema QIDI (plan pendiente de aceptación) y [modelo robótico](#apartado-5-modelo-robotico-robotcad-y-gazebo). |
 | Entregable | CAD editable, piezas impresas acordadas, módulos intercambiables, URDF/Xacro y carga revisada en Gazebo. |
 | Estado | Primera versión teórica; decisiones y recursos marcados como pendientes donde falten datos o práctica. |
 
